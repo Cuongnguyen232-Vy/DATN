@@ -187,22 +187,26 @@ class Sentinel247:
         now_ts = time.time()
 
         # Điều kiện gửi thông báo Telegram:
-        # 1. Có tín hiệu MUA hoặc BÁN mạnh (BUY_STRONG / SELL_STRONG)
-        # 2. Hoặc tín hiệu thay đổi so với lần gửi trước
-        # 3. Hoặc đã qua 30 phút kể từ lần gửi tín hiệu trước
+        # 1. Có thay đổi tín hiệu xu hướng (kể cả đổi sang NEUTRAL hoặc bị tin đỏ chặn)
+        # 2. Hoặc đang trong xu hướng BUY/SELL mạnh và đã qua 30 phút từ lần báo trước
         should_send_telegram = False
-        reason = ""
+        reason = pred_result.get("reason", "")
+        signal_changed = (sig != self.last_sent_signal)
 
         if is_blocked:
-            reason = "Bão tin tức vĩ mô — Tạm ngừng vào lệnh mới để bảo vệ vị thế"
-        elif display_sig in ["BUY_STRONG", "SELL_STRONG"]:
-            if sig != self.last_sent_signal or (now_ts - self.last_signal_time > 1800):
+            if signal_changed or (now_ts - self.last_signal_time > 300):
                 should_send_telegram = True
-                reason = "AI Deep Learning + Sentiment hội tụ tín hiệu xác suất cao (>80%)"
-        elif sig != self.last_sent_signal and self.last_sent_signal in ["BUY_STRONG", "SELL_STRONG"]:
-            # Đảo chiều về NEUTRAL -> Báo đóng vị thế
+            if not reason:
+                reason = "Bão tin tức vĩ mô — Tạm ngừng vào lệnh mới để bảo vệ vị thế"
+        elif signal_changed and self.last_sent_signal not in (None, ""):
             should_send_telegram = True
-            reason = "Thị trường chuyển sang trạng thái đi ngang/trung tính"
+            if not reason:
+                reason = f"Đổi tín hiệu từ {self.last_sent_signal} sang {display_sig}"
+        elif display_sig in ["BUY_STRONG", "SELL_STRONG"]:
+            if signal_changed or (now_ts - self.last_signal_time > 1800):
+                should_send_telegram = True
+                if not reason:
+                    reason = f"Tín hiệu {display_sig} đạt ngưỡng xác suất & đồng thuận"
 
         if should_send_telegram:
             self.last_sent_signal = sig
@@ -217,9 +221,10 @@ class Sentinel247:
                 prob_buy=prob_buy,
                 prob_sell=prob_sell,
                 prob_hold=prob_hold,
-                reason=reason
+                reason=reason,
+                price=pred_result.get("price")
             )
-            print(f"🚀 [Signal Dispatch] Đã bắn tín hiệu '{display_sig}' về Telegram & MT5!")
+            print(f"🚀 [Signal Dispatch] Đã bắn tín hiệu '{display_sig}' kèm lý do về Telegram & MT5!")
 
     def check_heartbeat(self, hft_data: dict):
         """Gửi heartbeat định kỳ 6 tiếng 1 lần để báo cáo hệ thống sống tốt."""

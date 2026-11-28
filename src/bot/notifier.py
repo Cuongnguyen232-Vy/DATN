@@ -6,6 +6,7 @@ Gửi thông báo và tín hiệu 24/7 trực tiếp về Telegram của ngườ
 
 import os
 import sys
+import html
 import requests
 from datetime import datetime
 
@@ -82,7 +83,8 @@ class TelegramNotifier:
 
     def notify_trading_signal(self, symbol: str, signal_str: str, confidence: float,
                               sentiment_score: float, prob_buy: float, 
-                              prob_sell: float, prob_hold: float, reason: str = ""):
+                              prob_sell: float, prob_hold: float, reason: str = "",
+                              price: float = None):
         """Gửi tín hiệu vào lệnh giao dịch sinh ra từ AI Engine."""
         if "BUY" in signal_str or "LONG" in signal_str:
             action_badge = "🟢 <b>MUA MẠNH (BUY / LONG)</b>"
@@ -92,12 +94,14 @@ class TelegramNotifier:
             action_badge = "🟡 <b>ĐỨNG NGOÀI (HOLD / NEUTRAL)</b>"
 
         time_now = datetime.now().strftime("%H:%M:%S - %d/%m/%Y")
-        reason_line = f"\n💡 <b>Lý do:</b> {reason}" if reason else ""
+        safe_reason = html.escape(reason) if reason else ""
+        reason_line = f"\n💡 <b>Lý do:</b> {safe_reason}" if safe_reason else ""
+        price_line = f" | <b>Giá:</b> <code>{price:.2f}</code>" if price is not None else ""
 
         msg = (
             f"🚀 <b>[VQUANT 24/7] TÍN HIỆU GIAO DỊCH MỚI</b>\n"
             f"━━━━━━━━━━━━━━━━━━━━\n"
-            f"💎 <b>Cặp tài sản:</b> <code>{symbol}</code>\n"
+            f"💎 <b>Cặp tài sản:</b> <code>{symbol}</code>{price_line}\n"
             f"🎯 <b>Tín hiệu:</b> {action_badge}\n"
             f"📊 <b>Độ tự tin AI:</b> <code>{confidence*100:.1f}%</code>\n"
             f"🧠 <b>News Sentiment:</b> <code>{sentiment_score:+.3f}</code>\n"

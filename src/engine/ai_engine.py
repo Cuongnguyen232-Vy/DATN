@@ -34,6 +34,8 @@ class AIEngine:
         self.pattern_matcher = None
         self.nlp_analyzer = FinBERT_Analyzer()
         self.hft_streamer = None  # Khởi tạo khi run_loop()
+        self.last_display_signal = None
+        self.last_snapshot = None
 
     def initialize(self):
         return self.fetcher.initialize()
@@ -134,7 +136,8 @@ class AIEngine:
             print("[Loi] Kich thuoc Vector khong khop. Vui long Train lai AI!")
             return None
             
-        prob_hold, prob_buy, prob_sell = pred[0], pred[1], pred[2]
+        prob_hold, prob_buy, prob_sell = float(pred[0]), float(pred[1]), float(pred[2])
+        dl_buy_raw, dl_sell_raw, dl_hold_raw = prob_buy, prob_sell, prob_hold
         
         # ─── ENSEMBLE: Kết hợp DL + Pattern + HFT Sentiment ───
         # Pattern Matching bias
@@ -186,23 +189,158 @@ class AIEngine:
             signal_string = "SHORT_POSITION_ON"; display_signal = "SELL_STRONG"; confidence = dir_conf
         else:
             signal_string = "NEUTRAL"; display_signal = "NEUTRAL"; confidence = float(prob_hold)
-            
+
+        latest_row = df_recent.iloc[-1]
+        latest_price = float(latest_row["close"])
+        latest_rsi = float(latest_row["rsi"]) if "rsi" in df_recent.columns else 0.0
+        latest_ema_spread = float(latest_row["ema_spread_pct"]) if "ema_spread_pct" in df_recent.columns else 0.0
+        latest_macd_diff = float(latest_row["macd_diff"]) if "macd_diff" in df_recent.columns else 0.0
+
+        prev_signal = self.last_display_signal
+        signal_changed = (prev_signal is None) or (display_signal != prev_signal)
+
+        reason = self._build_signal_reason(
+            prev_signal=prev_signal,
+            display_signal=display_signal,
+            latest_price=latest_price,
+            prob_buy=float(prob_buy),
+            prob_sell=float(prob_sell),
+            prob_hold=float(prob_hold),
+            dl_buy_raw=dl_buy_raw,
+            dl_sell_raw=dl_sell_raw,
+            pattern_bias=float(pattern_bias),
+            live_sentiment=float(live_sentiment),
+            is_blocked=is_blocked,
+            news_msg=news_msg,
+            hft_data=hft_data,
+            rsi=latest_rsi,
+            ema_spread_pct=latest_ema_spread,
+            macd_diff=latest_macd_diff,
+        )
+
+        self.last_display_signal = display_signal
+        self.last_snapshot = {
+            "price": latest_price,
+            "prob_buy": float(prob_buy),
+            "prob_sell": float(prob_sell),
+            "sentiment": float(live_sentiment),
+            "pattern_bias": float(pattern_bias),
+            "rsi": latest_rsi,
+        }
+
         print(f"\n--- SIGNAL: {display_signal} (Do tu tin: {confidence:.2f}) ---")
-        IPCBridge.send_signal(signal_string, confidence)
+        print(f"    Ly do: {reason}")
+        IPCBridge.send_signal(
+            signal_string,
+            confidence,
+            audit_info={
+                "symbol": SYMBOL,
+                "price": round(latest_price, 2),
+                "prev_signal": prev_signal or "INIT",
+                "display_signal": display_signal,
+                "signal_changed": signal_changed,
+                "dl_buy": dl_buy_raw,
+                "dl_sell": dl_sell_raw,
+                "dl_hold": dl_hold_raw,
+                "pattern_bias": float(pattern_bias),
+                "sentiment": float(live_sentiment),
+                "rsi": latest_rsi,
+                "reason": reason,
+            },
+        )
         print("-" * 60)
         
         return {
             "signal": signal_string,
             "display_signal": display_signal,
+            "prev_signal": prev_signal,
+            "signal_changed": signal_changed,
+            "price": latest_price,
             "confidence": confidence,
             "prob_buy": float(prob_buy),
             "prob_sell": float(prob_sell),
             "prob_hold": float(prob_hold),
+            "pattern_bias": float(pattern_bias),
+            "rsi": latest_rsi,
+            "reason": reason,
             "sentiment": live_sentiment,
             "hft_data": hft_data,
             "is_blocked": is_blocked,
             "news_msg": news_msg if is_blocked else ""
         }
+
+    def _build_signal_reason(
+        self,
+        prev_signal,
+        display_signal: str,
+        latest_price: float,
+        prob_buy: float,
+        prob_sell: float,
+        prob_hold: float,
+        dl_buy_raw: float,
+        dl_sell_raw: float,
+        pattern_bias: float,
+        live_sentiment: float,
+        is_blocked: bool,
+        news_msg: str,
+        hft_data,
+        rsi: float,
+        ema_spread_pct: float,
+        macd_diff: float,
+    ) -> str:
+        """Tạo giải thích định lượng rõ ràng vì sao hệ thống chọn hoặc đổi xu hướng."""
+        if is_blocked:
+            return (
+                f"Chặn vào lệnh tại giá {latest_price:.2f} do bão tin tức/lịch kinh tế mạnh ({news_msg}). "
+                f"Ép tín hiệu về NEUTRAL để bảo vệ vốn."
+            )
+
+        parts = []
+        if prev_signal and prev_signal != display_signal:
+            parts.append(f"Đổi xu hướng {prev_signal} -> {display_signal} tại giá {latest_price:.2f}")
+        else:
+            parts.append(f"Duy trì {display_signal} tại giá {latest_price:.2f}")
+
+        if display_signal == "BUY_STRONG":
+            parts.append(
+                f"BUY đạt {prob_buy*100:.1f}% (>=45%) và vượt SELL {(prob_buy-prob_sell)*100:.1f}% (>=15%)"
+            )
+        elif display_signal == "SELL_STRONG":
+            parts.append(
+                f"SELL đạt {prob_sell*100:.1f}% (>=45%) và vượt BUY {(prob_sell-prob_buy)*100:.1f}% (>=15%)"
+            )
+        else:
+            gap = abs(prob_buy - prob_sell) * 100
+            if max(prob_buy, prob_sell) < 0.45:
+                parts.append(
+                    f"Chưa phe nào đạt ngưỡng 45% (BUY {prob_buy*100:.1f}%, SELL {prob_sell*100:.1f}%, HOLD {prob_hold*100:.1f}%)"
+                )
+            else:
+                parts.append(
+                    f"Chênh lệch BUY-SELL chỉ {gap:.1f}% (<15%), thị trường giằng co"
+                )
+
+        # Chi tiết đóng góp từng tầng
+        drivers = [f"CNN-BiGRU(B:{dl_buy_raw*100:.1f}%/S:{dl_sell_raw*100:.1f}%)"]
+        if abs(pattern_bias) > 0:
+            drivers.append(f"Pattern({pattern_bias:+.2f})")
+        if abs(live_sentiment) > 0.05:
+            burst_tag = " [Burst x2]" if (hft_data and hft_data.get("is_burst")) else ""
+            drivers.append(f"NLP({live_sentiment:+.2f}{burst_tag})")
+        ema_state = "EMA20>EMA50" if ema_spread_pct >= 0 else "EMA20<EMA50"
+        macd_state = "MACD+" if macd_diff >= 0 else "MACD-"
+        drivers.append(f"RSI={rsi:.1f}, {ema_state}, {macd_state}")
+
+        if self.last_snapshot and prev_signal and prev_signal != display_signal:
+            d_buy = (prob_buy - self.last_snapshot["prob_buy"]) * 100
+            d_sell = (prob_sell - self.last_snapshot["prob_sell"]) * 100
+            d_sent = live_sentiment - self.last_snapshot["sentiment"]
+            parts.append(
+                f"Biến động so với chu kỳ trước: ΔBUY {d_buy:+.1f}%, ΔSELL {d_sell:+.1f}%, ΔSentiment {d_sent:+.2f}"
+            )
+
+        parts.append("Chi tiết: " + " | ".join(drivers))
+        return ". ".join(parts)
 
 
     def run_loop(self):

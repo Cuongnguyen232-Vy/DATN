@@ -282,7 +282,7 @@ $$\text{Lot}_k = \min \left( \text{BaseLot} \times \beta^{(k-1)}, \, \text{MaxLo
 
 Trong đó:
 –  $\text{Lot}_k$: Khối lượng giao dịch của lệnh thứ $k$ (tính theo đơn vị Lot tiêu chuẩn);
-–  $\text{BaseLot}$: Khối lượng lệnh khởi đầu chu kỳ ($0.01$ lot cho tài khoản thử nghiệm $2,000);
+–  $\text{BaseLot}$: Khối lượng lệnh khởi đầu chu kỳ ($0.01$ lot cho tài khoản thử nghiệm 2.000 USD);
 –  $\beta$: Hệ số nhân khối lượng có kiểm soát ($1.2 \le \beta \le 1.4$), tránh rủi ro nhân đôi khối lượng như chiến lược Martingale;
 –  $\text{MaxLotLimit}$: Ngưỡng trần khối lượng tối đa cho phép một vị thế đơn lẻ nhằm bảo vệ tỷ lệ ký quỹ Margin Level.
 

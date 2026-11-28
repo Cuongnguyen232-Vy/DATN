@@ -279,4 +279,4 @@ Trong chương 3, đồ án đã hoàn thành toàn bộ thiết kế kiến tr�
 5. Thiết kế hoàn chỉnh Robot MQL5 theo mô hình Hướng đối tượng OOP với cơ chế lưới co giãn ATR và phòng hộ rủi ro đa tầng.
 6. Thiết lập cơ chế giao tiếp liên tiến trình an toàn với Failsafe Watchdog chống rủi ro ngắt kết nối ngầm.
 
-Toàn bộ hệ thống này đã được triển khai, huấn luyện trên $3,719$ nến H4 thực tế và backtest trên $14,000+$ nến M15, kết quả thực nghiệm chi tiết sẽ được trình bày và phân tích trong **Chương 4**.
+Toàn bộ hệ thống này đã được triển khai, huấn luyện trên $3,719$ nến H4 thực tế và backtest trên $14,000+$ nến M15. Kết quả thực nghiệm và đánh giá định lượng chi tiết được tích hợp và phân tích toàn diện ngay trong các mục tiếp theo của Chương 3.

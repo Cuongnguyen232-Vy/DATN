@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" agent="VQuant-DrawIO-Generator" version="24.7.17">
+  <diagram id="seq-vquant" name="04. Sequence Diagram">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1080" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;4. SƠ ĐỒ TUẦN TỰ (UML SEQUENCE DIAGRAM — AI AUTO-TRADE &amp;amp; CHAT PHÂN TÍCH)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569;&quot;&gt;Tương tác thời gian thực giữa Portal, FastAPI, AITrader, AIEngine, LLMAnalyst, Multi-MT5, SQLite &amp;amp; Telegram&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontSize=16;fontColor=#0F172A;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="16" width="1520" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_12" value="&lt;b&gt;Trader /&lt;br&gt;Web Portal&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="51" y="95" width="138" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_13" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="147" as="sourcePoint"/>
+            <mxPoint x="120" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_14" value="&lt;b&gt;FastAPI&lt;br&gt;Router &amp;amp; Auth&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="251" y="95" width="138" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_15" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="147" as="sourcePoint"/>
+            <mxPoint x="320" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_16" value="&lt;b&gt;AITrader &amp;amp;&lt;br&gt;RiskManager&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="461" y="95" width="138" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_17" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="147" as="sourcePoint"/>
+            <mxPoint x="530" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_18" value="&lt;b&gt;AIEngine&lt;br&gt;(ML+ST+NLP)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="681" y="95" width="138" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_19" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="147" as="sourcePoint"/>
+            <mxPoint x="750" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_20" value="&lt;b&gt;LLMAnalyst&lt;br&gt;(External LLM)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE7F3;strokeColor=#DB2777;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="901" y="95" width="138" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_21" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="147" as="sourcePoint"/>
+            <mxPoint x="970" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_22" value="&lt;b&gt;MT5Gateway&lt;br&gt;Manager&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="95" width="138" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_23" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="147" as="sourcePoint"/>
+            <mxPoint x="1180" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_24" value="&lt;b&gt;SQLite DB&lt;br&gt;(vquant.db)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1301" y="95" width="138" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_25" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1370" y="147" as="sourcePoint"/>
+            <mxPoint x="1370" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_26" value="&lt;b&gt;Telegram&lt;br&gt;Notifier&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;fontSize=11.5;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="95" width="110" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_27" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeColor=#94A3B8;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1525" y="147" as="sourcePoint"/>
+            <mxPoint x="1525" y="1020" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_28" value="&lt;b&gt;LUỒNG A: CHU KỲ TRADE VỚI AI (POST /api/trading/step hoặc AutoTradeLoop 15s)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fillColor=none;strokeColor=#059669;strokeWidth=1.8;dashed=1;fontSize=12;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="40" y="165" width="1525" height="485" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_29" value="1. POST /api/trading/step (Cookie Session)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="210" as="sourcePoint"/>
+            <mxPoint x="320" y="210" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_30" value="2. get_user_by_token(cookie)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="245" as="sourcePoint"/>
+            <mxPoint x="1370" y="245" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_31" value="3. trader.step(force_execute=True)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="280" as="sourcePoint"/>
+            <mxPoint x="530" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_32" value="4. fetch_live_xau_tick() / fetch_candles(M15)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="315" as="sourcePoint"/>
+            <mxPoint x="1180" y="315" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_33" value="Bid / Ask / Spread XAUUSD + OHLCV" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=10.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="345" as="sourcePoint"/>
+            <mxPoint x="530" y="345" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_34" value="5. predict(dispatch_ipc=True) [ML + SuperTrend + KNN + NLP]" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="380" as="sourcePoint"/>
+            <mxPoint x="750" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_35" value="Probabilities + SuperTrend + NewsShield" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=10.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="412" as="sourcePoint"/>
+            <mxPoint x="530" y="412" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_36" value="&lt;b&gt;opt&lt;/b&gt; [signal_strategy == supertrend_llm]" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fillColor=none;strokeColor=#7C3AED;strokeWidth=1.2;dashed=1;fontSize=10.5;fontColor=#5B21B6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="428" width="540" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_37" value="6. run_llm_analysis(market_ctx)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="458" as="sourcePoint"/>
+            <mxPoint x="970" y="458" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_38" value="JSON {direction, confidence, support, resistance}" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=10.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="486" as="sourcePoint"/>
+            <mxPoint x="530" y="486" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_39" value="7. execute_market_order(BUY/SELL, lot, SL, TP) [Local / ALL_ACTIVE]" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="526" as="sourcePoint"/>
+            <mxPoint x="1180" y="526" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_40" value="Ticket + Fill Price (hoặc Paper SQLite)" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=10.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="556" as="sourcePoint"/>
+            <mxPoint x="530" y="556" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_41" value="8. INSERT paper_positions / signal_logs" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="586" as="sourcePoint"/>
+            <mxPoint x="1370" y="586" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_42" value="9. send_message(Telegram Multi-Channel)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="612" as="sourcePoint"/>
+            <mxPoint x="1525" y="612" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_43" value="200 OK {action: OPEN_BUY/SELL, trader_status}" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=10.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="636" as="sourcePoint"/>
+            <mxPoint x="120" y="636" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_44" value="&lt;b&gt;LUỒNG B: HỎI ĐÁP NHẬN ĐỊNH THỊ TRƯỜNG XAU/USD VỚI AI ANALYST (POST /api/ai/analyze)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fillColor=none;strokeColor=#7C3AED;strokeWidth=1.8;dashed=1;fontSize=12;fontColor=#4C1D95;" vertex="1" parent="1">
+          <mxGeometry x="40" y="675" width="1525" height="325" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_45" value="1. POST /api/ai/analyze {question: 'Rủi ro vĩ mô &amp; vùng đảo chiều SuperTrend?'}" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="725" as="sourcePoint"/>
+            <mxPoint x="320" y="725" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_46" value="2. ai_engine.run_llm_analysis(custom_question)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="765" as="sourcePoint"/>
+            <mxPoint x="750" y="765" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_47" value="3. analyze_market(live_price, ST, RSI, EMA, MACD, ATR, ML, News)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="805" as="sourcePoint"/>
+            <mxPoint x="970" y="805" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_48" value="4. Load active AI Provider &amp;amp; API Key (SQLite ai_providers)" style="endArrow=block;endFill=1;html=1;strokeColor=#1E293B;strokeWidth=1.4;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="840" as="sourcePoint"/>
+            <mxPoint x="1370" y="840" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_49" value="5. Gọi External LLM (max_tokens ≥ 2400)&lt;br&gt;Lọc &amp;lt;think&amp;gt; / reasoning_content → Parse JSON tiếng Việt&lt;br&gt;(Fallback Local Quant nếu lỗi mạng/key)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2F8;strokeColor=#DB2777;fontSize=10.5;fontColor=#831843;" vertex="1" parent="1">
+          <mxGeometry x="835" y="862" width="270" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="se_50" value="6. {direction, confidence, summary_vi, support, resistance, risk_note, chat_history}" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=10.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="942" as="sourcePoint"/>
+            <mxPoint x="320" y="942" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_51" value="7. Render thẻ Nhận định + Support/Resistance + Lịch sử Chat" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;strokeWidth=1.3;fontSize=10.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="978" as="sourcePoint"/>
+            <mxPoint x="120" y="978" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

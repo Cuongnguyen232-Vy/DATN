@@ -503,7 +503,8 @@ void CheckAllEntryLogic(){
   if(g_runtime_AI_Bridge){
       ReadAISignal();
       bool ai_buy = false, ai_sell = false;
-      if(TimeCurrent() - g_ai_signal_time < 4 * 3600) {
+      long signal_age = (long)TimeGMT() - (long)g_ai_signal_time;
+      if(g_ai_signal_time > 0 && signal_age >= -300 && signal_age < 4 * 3600) {
           if(g_ai_signal == "LONG_POSITION_ON" && g_ai_confidence >= AI_Min_Confidence) ai_buy = true;
           if(g_ai_signal == "SHORT_POSITION_ON" && g_ai_confidence >= AI_Min_Confidence) ai_sell = true;
       }

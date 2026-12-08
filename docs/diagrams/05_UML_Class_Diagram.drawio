@@ -1,0 +1,112 @@
+<mxfile host="65bd71144e">
+    <diagram id="class-vquant" name="05. UML Class Diagram">
+        <mxGraphModel dx="113" dy="457" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1639" pageHeight="1080" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="v_11" value="&lt;b&gt;5. SƠ ĐỒ LỚP (UML CLASS DIAGRAM — CORE DOMAIN, AI ENGINE, MULTI-MT5 &amp;amp; BACKTEST)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569;&quot;&gt;Thiết kế hướng đối tượng theo nguyên lý SOLID — Đa hình ExecutionBackend, Strategy &amp;amp; MT5 Client&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontSize=16;fontColor=#0F172A;align=left;spacingLeft=16;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="16" width="1560" height="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_12" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #7C3AED;&quot;&gt;AIEngine&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #7C3AED;font-family:monospace;font-size:10.5px;&quot;&gt;+ symbol: str&lt;br&gt;+ model: Any&lt;br&gt;+ scaler: RobustScaler&lt;br&gt;+ last_supertrend: dict&lt;br&gt;+ last_result: AIInferenceResult&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ load_model(): bool&lt;br&gt;+ predict(dispatch_ipc): dict&lt;br&gt;+ predict_series(df): DataFrame&lt;br&gt;+ run_llm_analysis(question): dict&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="95" width="290" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_13" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #DB2777;&quot;&gt;LLMAnalyst&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #DB2777;font-family:monospace;font-size:10.5px;&quot;&gt;+ store: ProviderRegistryStore&lt;br&gt;+ registry: ProviderRegistry&lt;br&gt;+ last_analysis: dict&lt;br&gt;+ chat_history: list&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ fetch_models(...): dict&lt;br&gt;+ test_connection(...): dict&lt;br&gt;+ analyze_market(ctx, q): dict&lt;br&gt;- _clean_model_text(txt): str&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FCE7F3;strokeColor=#DB2777;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="370" y="95" width="290" height="184" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_14" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #D97706;&quot;&gt;AITrader&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #D97706;font-family:monospace;font-size:10.5px;&quot;&gt;+ ai_engine: AIEngine&lt;br&gt;+ risk_config: RiskConfig&lt;br&gt;+ risk_manager: RiskManager&lt;br&gt;+ paper_backend: PaperExecutionBackend&lt;br&gt;+ mt5_gw_backend: MT5GatewayExecutionBackend&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ set_enabled(enabled): dict&lt;br&gt;+ update_config(patch): dict&lt;br&gt;+ step(force_execute): dict&lt;br&gt;+ place_manual_order(...): dict&lt;br&gt;+ get_status(): dict&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="710" y="95" width="340" height="216" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_15" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #B45309;&quot;&gt;RiskManager&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #B45309;font-family:monospace;font-size:10.5px;&quot;&gt;+ config: RiskConfig&lt;br&gt;- _last_entry_ts: float&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ check_drawdown_breach(): tuple&lt;br&gt;+ can_open_trade(...): tuple&lt;br&gt;+ record_entry(): None&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="1095" y="95" width="250" height="136" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_16" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #6D28D9;&quot;&gt;Database (SQLite WAL)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #6D28D9;font-family:monospace;font-size:10.5px;&quot;&gt;+ db_path: str&lt;br&gt;- _lock: RLock&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ connect(): Connection&lt;br&gt;+ get_setting / set_setting()&lt;br&gt;+ list/upsert/delete_mt5_gateways()&lt;br&gt;+ list/upsert/delete_telegram()&lt;br&gt;+ insert/list_signal_logs()&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="1375" y="95" width="240" height="168" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_17" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #059669;&quot;&gt;&amp;laquo;abstract&amp;raquo;&lt;br&gt;BaseExecutionBackend&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #059669;font-family:monospace;font-size:10.5px;&quot;&gt;+ point_value: float = 0.01&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ open_position(...): PositionRecord&lt;br&gt;+ close_position(ticket): ClosedTrade&lt;br&gt;+ close_all(): list&lt;br&gt;+ get_open_positions(): list&lt;br&gt;+ get_balance(): float&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="355" width="290" height="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_18" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #16A34A;&quot;&gt;PaperExecutionBackend&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #16A34A;font-family:monospace;font-size:10.5px;&quot;&gt;+ db: Database&lt;br&gt;+ initial_balance: float&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ evaluate_tp_sl(bid, ask): list&lt;br&gt;+ reset(initial_balance): None&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="490" y="560" width="260" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_19" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #16A34A;&quot;&gt;MT5GatewayExecutionBackend&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #16A34A;font-family:monospace;font-size:10.5px;&quot;&gt;+ manager: MT5GatewayManager&lt;br&gt;+ target_gateway_id: str&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ open_position(...): PositionRecord&lt;br&gt;+ close_all(): list&lt;br&gt;+ get_open_positions(): list&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="785" y="560" width="285" height="136" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_20" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #D97706;&quot;&gt;MT5GatewayManager&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #D97706;font-family:monospace;font-size:10.5px;&quot;&gt;+ db: Database&lt;br&gt;- _clients: dict&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ get_client(gw_id): Client&lt;br&gt;+ test_gateway(gw_id): dict&lt;br&gt;+ fetch_live_xau_tick(): dict&lt;br&gt;+ execute_market_order(...): list&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="1110" y="355" width="275" height="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_21" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #D97706;&quot;&gt;MT5GatewayClient (HTTP)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #D97706;font-family:monospace;font-size:10.5px;&quot;&gt;+ base_url: str&lt;br&gt;+ auth_mode: ACCOUNT|API_KEY&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ get_health / get_account()&lt;br&gt;+ get_tick / get_candles()&lt;br&gt;+ place_market_order()&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="1095" y="575" width="250" height="136" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_22" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #D97706;&quot;&gt;LocalMT5Client (Internal)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #D97706;font-family:monospace;font-size:10.5px;&quot;&gt;+ terminal_path: str&lt;br&gt;+ magic: int&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ get_health / get_account()&lt;br&gt;+ get_tick / get_candles()&lt;br&gt;+ place_market_order()&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="1365" y="575" width="245" height="136" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_23" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #2563EB;&quot;&gt;FeatureEngine&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #2563EB;font-family:monospace;font-size:10.5px;&quot;&gt;+ FEATURE_COLUMNS: list[24]&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ add_features(df): DataFrame&lt;br&gt;+ compute_supertrend(df): DataFrame&lt;br&gt;+ get_feature_matrix(df): ndarray&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="355" width="280" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_24" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #2563EB;&quot;&gt;QuantBacktester&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #2563EB;font-family:monospace;font-size:10.5px;&quot;&gt;+ config: BacktestConfig&lt;br&gt;+ point_value: float = 0.01&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ run(df, ai_engine): dict&lt;br&gt;+ run_comparison(cfg): dict&lt;br&gt;- _compute_entry_lot(): float&lt;br&gt;- _build_monthly_stats(): list&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="560" width="280" height="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_25" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #0284C7;&quot;&gt;&amp;laquo;abstract&amp;raquo;&lt;br&gt;BaseStrategy&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #0284C7;font-family:monospace;font-size:10.5px;&quot;&gt;+ name: str&lt;br&gt;+ flip_on_opposite: bool&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ prepare(df, ai_engine): DataFrame&lt;br&gt;+ get_entry_signal(row): str&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="35" y="790" width="290" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_26" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #0284C7;&quot;&gt;SuperTrendAIStrategy&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #0284C7;font-family:monospace;font-size:10.5px;&quot;&gt;+ st_period: int = 10&lt;br&gt;+ st_multiplier: float = 3.0&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ prepare(): SuperTrend + AI veto&lt;br&gt;+ get_entry_signal(row): BUY|SELL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="790" width="285" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_27" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #6D28D9;&quot;&gt;AuthService&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #6D28D9;font-family:monospace;font-size:10.5px;&quot;&gt;+ db: Database&lt;br&gt;+ SESSION_TTL_SECONDS: int&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ authenticate(u, p): dict&lt;br&gt;+ get_user_by_token(t): dict&lt;br&gt;+ change_password / create_user()&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="1375" y="355" width="240" height="136" as="geometry"/>
+                </mxCell>
+                <mxCell id="v_28" value="&lt;div style=&quot;text-align:center;font-weight:bold;padding:3px 4px;border-bottom:1px solid #475569;&quot;&gt;&amp;laquo;dataclass&amp;raquo; RiskConfig &amp;amp; BacktestConfig&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;border-bottom:1px solid #475569;font-family:monospace;font-size:10.5px;&quot;&gt;+ execution_mode: PAPER | MT5_GATEWAY&lt;br&gt;+ signal_strategy: supertrend_ai | supertrend_llm&lt;br&gt;+ leverage: 500 | lot_mode: FIXED | RISK_PCT&lt;br&gt;+ commission: $7/lot | swap | session_filter&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:4px 8px;font-family:monospace;font-size:10.5px;&quot;&gt;+ to_dict(): dict&lt;br&gt;+ from_dict(payload): RiskConfig&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;spacing=0;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="790" width="390" height="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_29" value="1" style="endArrow=diamond;endFill=1;html=1;strokeColor=#475569;strokeWidth=1.4;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_12" target="v_13" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_30" value="uses" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_12" target="v_23" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_31" value="uses" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_14" target="v_12" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_32" value="1" style="endArrow=diamond;endFill=1;html=1;strokeColor=#475569;strokeWidth=1.4;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_14" target="v_15" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_33" value="1..*" style="endArrow=diamond;endFill=1;html=1;strokeColor=#475569;strokeWidth=1.4;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_14" target="v_17" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_34" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#059669;strokeWidth=1.6;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_18" target="v_17" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_35" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#059669;strokeWidth=1.6;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_19" target="v_17" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_36" value="routes" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_19" target="v_20" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_37" value="manages" style="endArrow=diamond;endFill=1;html=1;strokeColor=#475569;strokeWidth=1.4;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_20" target="v_21" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_38" value="manages" style="endArrow=diamond;endFill=1;html=1;strokeColor=#475569;strokeWidth=1.4;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_20" target="v_22" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_39" value="SQLite" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_20" target="v_16" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_40" value="SQLite" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_27" target="v_16" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_41" value="uses" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_24" target="v_25" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_42" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#059669;strokeWidth=1.6;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_26" target="v_25" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_43" value="config" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_15" target="v_28" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_44" value="config" style="endArrow=open;dashed=1;html=1;strokeColor=#64748B;strokeWidth=1.3;edgeStyle=orthogonalEdgeStyle;rounded=1;" parent="1" source="v_24" target="v_28" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

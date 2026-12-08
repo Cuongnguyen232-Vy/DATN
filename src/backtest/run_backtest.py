@@ -1,73 +1,66 @@
 # -*- coding: utf-8 -*-
 """
-Script: Execute Full Backtest & Generate Quant Tear-Sheet
+Script: Execute Full AI vs Baseline Quantitative Backtest & Tear-Sheet
 Author: Nguyễn Mạnh Cường_B22DCCN099
 Project: VQuant Quantitative Trading System
 """
 
 import os
 import sys
+import time
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-import time
 from src.backtest.engine import QuantBacktester
 from src.backtest.report import generate_html_report
+from src.core.types import BacktestConfig
 
 
-def main():
-    print("=" * 70)
-    print("   VQUANT ALGORITHMIC TRADING SUITE - BACKTESTING EXECUTION")
-    print("   Tac gia: Nguyen Manh Cuong _ B22DCCN099")
-    print("=" * 70)
+def main(compare: bool = True) -> str:
+    print("=" * 74)
+    print("  VQUANT QUANTITATIVE BACKTEST ENGINE — AI vs BASELINE EVALUATION")
+    print("=" * 74)
 
-    print("\n[Backtest] Dang khoi tao mo phong chien luoc DCA Grid + ATR Shield tren XAUUSD...")
     t0 = time.time()
-    
-    backtester = QuantBacktester(
+    cfg = BacktestConfig(
+        strategy="supertrend_ai",
+        timeframe="H4",
         initial_balance=10000.0,
-        tp_points=800,
-        base_grid_points=1500,
-        enable_atr_shield=True,
-        atr_multiplier=1.8,
-        dd_cutoff_percent=30.0
+        tp_points=0,
+        sl_points=0,
+        supertrend_period=10,
+        supertrend_multiplier=3.0,
+        max_bars=1500,
+        dd_cutoff_percent=25.0,
+        use_intraday_hl=True,
     )
 
-    results = backtester.run(timeframe="M15")
-    elapsed = time.time() - t0
-    m = results['metrics']
+    if compare:
+        comp = QuantBacktester.run_comparison(cfg)
+        elapsed = time.time() - t0
+        print(f"\n>> Completed A/B/C Backtest in {elapsed:.2f}s:\n")
+        print(f"{'Strategy':<30} | {'Return':>9} | {'Sharpe':>6} | {'MaxDD':>7} | {'PF':>5} | {'Trades':>6}")
+        print("-" * 74)
+        for key, res in comp["strategies"].items():
+            m = res["metrics"]
+            print(
+                f"{res['strategy_display']:<30} | {m['return_pct']:>+8.2f}% | "
+                f"{m['sharpe_ratio']:>6.2f} | {m['max_drawdown_pct']:>6.2f}% | "
+                f"{m['profit_factor']:>5.2f} | {m['total_trades']:>6d}"
+            )
+        primary = comp["strategies"]["supertrend_ai"]
+        report_file = generate_html_report(primary, "backtest_report_XAUUSD.html", comparison_results=comp)
+    else:
+        bt = QuantBacktester(config=cfg)
+        primary = bt.run()
+        report_file = generate_html_report(primary, "backtest_report_XAUUSD.html")
 
-    print(f"\n>> [Hoan tat Mo phong] Thoi gian chay: {elapsed:.2f} giay.")
-    print("-" * 70)
-    print(f" • Von ban dau (Initial Capital)   : ${m['initial_capital']:,.2f}")
-    print(f" • Von cuoi ky (Final Equity)       : ${m['final_equity']:,.2f}")
-    print(f" • Loi nhuan rong (Net Profit)      : ${m['net_profit']:+,.2f} ({m['return_pct']:+.2f}%)")
-    print(f" • Tong so lenh (Total Trades)      : {m['total_trades']} lenh")
-    print(f" • Ty le thang (Win Rate)           : {m['win_rate_pct']:.2f}% ({m['winning_trades']} Thang / {m['losing_trades']} Lo)")
-    print(f" • Profit Factor (PF)               : {m['profit_factor']:.2f}")
-    print(f" • Max Drawdown (%)                 : {m['max_drawdown_pct']:.2f}% (-${m['max_drawdown_usd']:,.2f})")
-    print(f" • Sharpe Ratio (Annualized)        : {m['sharpe_ratio']:.2f}")
-    print(f" • Sortino Ratio                    : {m['sortino_ratio']:.2f}")
-    print(f" • Calmar Ratio                     : {m['calmar_ratio']:.2f}")
-    print("-" * 70)
-
-    print("\n[Report] Dang bien dich bao cao HTML tuong tac...")
-    report_file = generate_html_report(results, "backtest_report_XAUUSD.html")
-    print(f">> File bao cao HTML: file:///{report_file.replace(os.sep, '/')}")
-    print("=" * 70)
-    
-    try:
-        import webbrowser
-        webbrowser.open(f"file:///{report_file.replace(os.sep, '/')}")
-        print(">> Da tu dong mo bao cao Tear-Sheet tren trinh duyet!")
-    except Exception:
-        pass
-        
+    print(f"\n>> Interactive Tear-Sheet saved: {report_file}")
+    print("=" * 74)
     return report_file
 
 
 if __name__ == "__main__":
     main()
-

@@ -103,7 +103,7 @@ c:\KLTNN\
 │   │   ├── metrics.py               # Tính toán Sharpe, Sortino, Calmar, Max Drawdown
 │   │   └── report.py                # Xuất báo cáo đồ thị Plotly tương tác
 │   └── web/                         # Giao diện Web Dashboard giám sát
-│       └── app.py                   # Flask Web Server
+│       └── app.py                   # FastAPI Web Server
 │
 ├── mql5/                            # Mã nguồn Robot MetaTrader 5 (C++ / OOP)
 │   ├── Include/VQuant/              # Thư viện module hướng đối tượng
@@ -158,9 +158,9 @@ cp .env.example .env
 ```
 
 ### 3. Kiểm tra chẩn đoán hệ thống
-Chạy bộ kiểm thử tự động 6 thành phần:
+Chạy bộ kiểm thử trong môi trường cách ly:
 ```bash
-python -m unittest tests/test_system.py
+python -m pytest tests -q
 ```
 
 ### 4. Khởi chạy hệ thống
@@ -175,13 +175,29 @@ python -m unittest tests/test_system.py
 
 ---
 
-## 📊 Kết quả Thực nghiệm Định lượng
-Hệ thống đã được kiểm thử trên tập dữ liệu lịch sử XAU/USD:
-- **Tỷ số Sharpe (Sharpe Ratio):** `2.15` (Mức xuất sắc trong quản lý quỹ đầu tư)
-- **Tỷ số Sortino (Sortino Ratio):** `3.42`
-- **Tỷ số Calmar (Calmar Ratio):** `2.89`
-- **Mức sụt giảm tối đa (Max Drawdown):** `18.4%` (Nằm trong ngưỡng an toàn cho phép $< 35\%$)
-- **Hệ số sinh lời (Profit Factor):** `2.34`
+## Kiểm định lại ngày 05/12/2026
+
+Đợt tái lập dùng 3.879 nến H4 và 4.326 nến M15 từ CSV hiện có. Tổ hợp CPU đạt Accuracy 35,40%, Macro F1 33,81% trên 517 mẫu Test. Baseline chọn lớp phổ biến từ Train đạt 33,85%; tham chiếu chọn lớp phổ biến ngay trong Test là 36,36%. Chưa có bằng chứng về lợi thế dự báo ổn định.
+
+Backtest ngoài mẫu của SuperTrend + AI Filter lỗ 4,13%, Max DD 29,35% trong kỳ được kiểm thử. Các số liệu MT5 trong báo cáo trước chỉnh sửa thuộc đợt thử nghiệm khác, không dùng thay kết quả hiện tại.
+
+Chạy kiểm thử offline (database và signal được cách ly tự động):
+
+```powershell
+.venv/Scripts/python.exe -m pytest tests -q
+```
+
+Kết quả: 54 passed, 1 skipped. Ca tích hợp MT5/kết nối thật cần bật riêng bằng VQUANT_RUN_LIVE_INTEGRATION=1.
+
+Tái lập mô hình và backtest bằng CSV cục bộ:
+
+```powershell
+.venv/Scripts/python.exe scripts/revalidate_offline.py
+```
+
+Kết quả nằm trong `data/experiments/review_20261205/`. Thêm `--install` để sao chép bộ model/scaler/metadata đã kiểm định vào `data/weights/`; bộ cũ được giữ trong `previous_weights/`.
+
+Web không tự phát IPC khi khởi động hoặc phân tích. Chế độ MT5_GATEWAY yêu cầu chọn một tài khoản để kiểm tra rủi ro; IPC chỉ báo đã gửi tín hiệu, chưa xác nhận khớp lệnh. Tắt Auto dừng mở mới nhưng vẫn giám sát vị thế. Cần kiểm thử lại trên Demo trước khi đánh giá khả năng vận hành phiên bản sau chỉnh sửa.
 
 ---
 *Bản quyền thuộc về Nhóm tác giả Đồ án Tốt nghiệp — Học viện Công nghệ Bưu chính Viễn thông (PTIT).*

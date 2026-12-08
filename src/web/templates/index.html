@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VQuant — XAU/USD AI Quant &amp; Multi-MT5 Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <link rel="stylesheet" href="/static/css/portal.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-header">
+        <div class="brand-mark">VQ</div>
+        <div>
+          <div class="brand-title">VQUANT XAU</div>
+          <div class="brand-sub">Spot Gold AI &amp; Multi-MT5</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">XAU/USD Desk</div>
+      <nav class="nav-list" role="tablist">
+        <button class="nav-btn active" data-tab="overview" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>XAU/USD Desk</span>
+        </button>
+        <button class="nav-btn" data-tab="trading" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>AI Trade Desk</span>
+        </button>
+        <button class="nav-btn" data-tab="mt5" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+          <span>MT5 Gateways</span>
+        </button>
+        <button class="nav-btn" data-tab="backtest" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg>
+          <span>Backtest Lab</span>
+        </button>
+        <button class="nav-btn" data-tab="ai-lab" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+          <span>AI Providers</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings &amp; Alerts</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-box">
+          <div class="status-row"><span class="muted">Symbol</span><strong class="mono text-warning">XAU/USD</strong></div>
+          <div class="status-row"><span class="muted">Storage</span><strong class="mono text-accent">SQLite</strong></div>
+          <div class="status-row"><span class="muted">AI Provider</span><strong id="sb-ai-provider" class="mono">Local Quant</strong></div>
+          <div class="status-row"><span class="muted">Auto-Trade</span><strong id="sb-autotrade" class="mono text-warning">PAUSED</strong></div>
+        </div>
+        <a href="/api/report" target="_blank" class="btn btn-sm" style="width:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Tear-Sheet HTML
+        </a>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="ticker-inline">
+            <span class="ticker-pair">XAU/USD</span>
+            <span id="hdr-price" class="ticker-price-live">$--.--</span>
+            <span id="hdr-spread" class="mono muted" style="font-size:12px;">Spread -- pts</span>
+          </div>
+          <span id="hdr-mt5" class="pill pill-blue"><span class="dot"></span>CACHE</span>
+          <span id="hdr-st" class="pill pill-green"><span class="dot"></span>ST: --</span>
+          <span id="hdr-signal" class="pill"><span class="dot"></span>NEUTRAL</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-run-predict" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Run AI Cycle
+          </button>
+          <span id="hdr-user" class="user-pill mono">admin</span>
+          <button id="btn-logout" class="btn btn-sm" title="Đăng xuất">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- ================================================================
+             TAB 1: XAU/USD DESK (OVERVIEW)
+             ================================================================ -->
+        <section id="tab-overview" class="tab-panel active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">XAU/USD Live Quote</div>
+              <div id="kpi-price" class="kpi-value">$--.--</div>
+              <div id="kpi-price-sub" class="kpi-sub mono">Ask -- | Source: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">SuperTrend Signal</div>
+              <div id="kpi-st" class="kpi-value text-accent">--</div>
+              <div id="kpi-st-sub" class="kpi-sub mono">Line: $--</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">AI Ensemble</div>
+              <div id="kpi-signal" class="kpi-value">NEUTRAL</div>
+              <div id="kpi-conf" class="kpi-sub mono">Confidence: --%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Equity / Floating</div>
+              <div id="kpi-equity" class="kpi-value">$10,000.00</div>
+              <div id="kpi-pnl" class="kpi-sub mono">Float: $0.00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">AI Analyst Model</div>
+              <div id="kpi-llm-verdict" class="kpi-value text-info">--</div>
+              <div id="kpi-llm-sub" class="kpi-sub mono">Local Quant</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  <span>XAU/USD Chart &amp; SuperTrend Signals</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <div class="overlay-toggles">
+                    <label class="mini-toggle"><input type="checkbox" id="ov-st" checked /> SuperTrend</label>
+                    <label class="mini-toggle"><input type="checkbox" id="ov-ema" checked /> EMA 20/50</label>
+                    <label class="mini-toggle"><input type="checkbox" id="ov-markers" checked /> Signals</label>
+                  </div>
+                  <div class="seg-group">
+                    <button class="seg-btn active" data-tf="M15">M15</button>
+                    <button class="seg-btn" data-tf="H1">H1</button>
+                    <button class="seg-btn" data-tf="H4">H4</button>
+                  </div>
+                </div>
+              </div>
+              <div id="price-chart" class="chart-box"></div>
+              <div id="chart-footer-stats" class="mono muted" style="font-size:11.5px;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <span>Period Range: --</span>
+                <span>SuperTrend Signals: --</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l7-7"/></svg>
+                  <span>AI Signal &amp; Analyst</span>
+                </div>
+                <button id="btn-ask-llm-quick" class="btn btn-sm">Ask AI</button>
+              </div>
+
+              <div class="prob-legend">
+                <span class="text-accent">BUY <strong id="p-buy">0%</strong></span>
+                <span class="muted">HOLD <strong id="p-hold">100%</strong></span>
+                <span class="text-danger">SELL <strong id="p-sell">0%</strong></span>
+              </div>
+              <div class="prob-bar-track">
+                <div id="bar-buy" class="prob-seg-buy" style="width:0%"></div>
+                <div id="bar-hold" class="prob-seg-hold" style="width:100%"></div>
+                <div id="bar-sell" class="prob-seg-sell" style="width:0%"></div>
+              </div>
+
+              <div id="ai-reason" class="reason-box" style="margin-bottom:12px;">Đang nạp tín hiệu XAU/USD...</div>
+
+              <div class="sr-levels" style="margin-bottom:12px;">
+                <div class="sr-box">
+                  <div class="kpi-label" style="margin-bottom:2px;">RSI(14) / EMA</div>
+                  <div id="ind-rsi" class="mono" style="font-size:13px;font-weight:700;">--</div>
+                </div>
+                <div class="sr-box">
+                  <div class="kpi-label" style="margin-bottom:2px;">MACD / ATR</div>
+                  <div id="ind-macd" class="mono" style="font-size:13px;font-weight:700;">--</div>
+                </div>
+              </div>
+
+              <div id="ov-llm-box" class="feed-item" style="background:var(--color-background);">
+                <div class="feed-meta">
+                  <strong id="ov-llm-provider" class="text-info">Local Quant</strong>
+                  <span id="ov-llm-time" class="mono">--</span>
+                </div>
+                <div id="ov-llm-summary" style="font-size:12.5px;color:#E2E8F0;margin-bottom:6px;">Nhấn "Ask AI" để nhận phân tích XAU/USD chi tiết.</div>
+                <div id="ov-llm-levels" class="mono muted" style="font-size:11.5px;">Support: -- | Resistance: --</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>XAU/USD Signal Audit Log (SQLite)</span>
+              </div>
+              <span class="mono muted" style="font-size:11.5px;">Ghi nhận khi tín hiệu đảo chiều</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Time</th><th>Price</th><th>Prev</th><th>New Signal</th><th>Conf</th><th>RSI</th><th>Reason</th></tr>
+                </thead>
+                <tbody id="audit-tbody">
+                  <tr><td colspan="7" class="muted">Chưa có bản ghi tín hiệu.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: AI TRADE DESK (PAPER SQLITE + MULTI-MT5 GATEWAY)
+             ================================================================ -->
+        <section id="tab-trading" class="tab-panel">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Balance</div>
+              <div id="tr-balance" class="kpi-value">$10,000.00</div>
+              <div id="tr-realized" class="kpi-sub mono">Realized: $0.00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Equity</div>
+              <div id="tr-equity" class="kpi-value">$10,000.00</div>
+              <div id="tr-floating" class="kpi-sub mono">Floating: $0.00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Margin (1:500)</div>
+              <div id="tr-margin" class="kpi-value">$0.00</div>
+              <div id="tr-free-margin" class="kpi-sub mono">Free: $10,000.00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Open Positions</div>
+              <div id="tr-open-cnt" class="kpi-value">0</div>
+              <div id="tr-open-lots" class="kpi-sub mono">Total: 0.00 lot</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Win Rate / DD</div>
+              <div id="tr-winrate" class="kpi-value">0.0%</div>
+              <div id="tr-dd" class="kpi-sub mono">DD: 0.00%</div>
+            </div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>AI Execution &amp; Order Ticket (XAU/USD)</span>
+                </div>
+                <span id="tr-mode-badge" class="pill pill-blue">PAPER</span>
+              </div>
+
+              <div class="switch-row">
+                <div>
+                  <div style="font-weight:600;font-size:14px;">Autonomous AI Trading</div>
+                  <div id="tr-runtime-sub" class="muted" style="font-size:12px;">Bật để AI tự động quét XAU/USD mỗi 15s (SuperTrend + AI + LLM)</div>
+                </div>
+                <label class="switch" aria-label="Toggle Autonomous AI Trading">
+                  <input id="toggle-autotrade" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div id="tr-signal-banner" class="reason-box" style="margin-bottom:12px;">
+                Chưa chạy chu kỳ AI Trade nào — nhấn <strong>Run AI Step</strong> để kiểm tra &amp; thực thi ngay.
+              </div>
+
+              <div class="form-grid" style="margin-bottom:14px;">
+                <div class="field">
+                  <label for="manual-lot">Lot Size (XAUUSD)</label>
+                  <input id="manual-lot" type="number" step="0.01" min="0.01" max="5" value="0.05" />
+                </div>
+                <div class="field">
+                  <label for="manual-target-gw">Kênh thực thi lệnh tay</label>
+                  <select id="manual-target-gw">
+                    <option value="PAPER">Paper Broker (SQLite)</option>
+                    <option value="ALL_ACTIVE">Tất cả MT5 Gateways Active</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <button id="btn-manual-buy" class="btn btn-buy" style="flex:1;">BUY XAU/USD</button>
+                <button id="btn-manual-sell" class="btn btn-danger" style="flex:1;">SELL XAU/USD</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <button id="btn-trade-step" class="btn btn-primary btn-sm">Run AI Step</button>
+                <button id="btn-sim-st" class="btn btn-sm">Execute SuperTrend</button>
+                <button id="btn-close-all" class="btn btn-danger btn-sm">Close All</button>
+                <button id="btn-reset-paper" class="btn btn-sm">Reset Paper \$10k</button>
+              </div>
+
+              <div class="feed-list" id="decision-feed" style="max-height:175px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+                  <span>Risk &amp; Multi-MT5 Routing (SQLite)</span>
+                </div>
+                <button id="btn-save-risk" class="btn btn-primary btn-sm">Save Config</button>
+              </div>
+              <form id="risk-form" class="form-grid">
+                <div class="field">
+                  <label for="rc-strategy">Chiến lược AI Trade</label>
+                  <select id="rc-strategy">
+                    <option value="supertrend_ai">SuperTrend + AI Filter (Khuyên dùng)</option>
+                    <option value="supertrend_llm">SuperTrend + ML + LLM xác nhận</option>
+                    <option value="ml_strict">ML Ensemble Strict</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-signal-tf">Khung nến tín hiệu</label>
+                  <select id="rc-signal-tf">
+                    <option value="M15">M15 (Intraday)</option>
+                    <option value="H1">H1</option>
+                    <option value="H4">H4 (Swing)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-exec">Execution Backend</label>
+                  <select id="rc-exec">
+                    <option value="PAPER">PAPER (SQLite Broker)</option>
+                    <option value="MT5_GATEWAY">MT5_GATEWAY (Live Local/HTTP)</option>
+                    <option value="MT5_IPC">MT5_IPC (Legacy File EA)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-gateway">MT5 Target Gateway</label>
+                  <select id="rc-gateway">
+                    <option value="ALL_ACTIVE">ALL_ACTIVE (Tất cả MT5 đang bật)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-mode">Direction Filter</label>
+                  <select id="rc-mode">
+                    <option value="BOTH">BOTH</option>
+                    <option value="BUY_ONLY">BUY_ONLY</option>
+                    <option value="SELL_ONLY">SELL_ONLY</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-lot">Base Lot</label>
+                  <input id="rc-lot" type="number" step="0.01" min="0.01" max="5" value="0.02" />
+                </div>
+                <div class="field">
+                  <label for="rc-lev">Leverage (1:X)</label>
+                  <input id="rc-lev" type="number" step="50" min="10" max="2000" value="500" />
+                </div>
+                <div class="field">
+                  <label for="rc-conf">Min AI Confidence</label>
+                  <input id="rc-conf" type="number" step="0.01" min="0.30" max="0.99" value="0.50" />
+                </div>
+                <div class="field">
+                  <label for="rc-tp">Take Profit (pts)</label>
+                  <input id="rc-tp" type="number" step="50" min="0" value="800" />
+                </div>
+                <div class="field">
+                  <label for="rc-sl">Stop Loss (pts)</label>
+                  <input id="rc-sl" type="number" step="50" min="0" value="1200" />
+                </div>
+                <div class="field">
+                  <label for="rc-max-pos">Max Open Orders</label>
+                  <input id="rc-max-pos" type="number" min="1" max="20" value="6" />
+                </div>
+                <div class="field">
+                  <label for="rc-dd">Max DD Cutoff (%)</label>
+                  <input id="rc-dd" type="number" step="1" min="2" max="80" value="20" />
+                </div>
+                <label class="checkbox-field"><input id="rc-auto-flip" type="checkbox" checked /> Auto-Flip khi đảo chiều</label>
+                <label class="checkbox-field"><input id="rc-use-llm" type="checkbox" /> Hỏi LLM trước khi vào lệnh</label>
+                <label class="checkbox-field"><input id="rc-dca" type="checkbox" /> Enable Grid DCA</label>
+                <label class="checkbox-field"><input id="rc-news" type="checkbox" checked /> News Shield</label>
+              </form>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div class="card-title"><span>Open XAU/USD Positions</span></div>
+              <span class="mono muted" style="font-size:12px;">Real-time Mark-to-Market</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Ticket</th><th>Gateway</th><th>Side</th><th>Lot</th><th>Entry</th><th>TP / SL</th><th>Float PnL</th><th>Comment</th><th>Action</th></tr>
+                </thead>
+                <tbody id="open-pos-tbody">
+                  <tr><td colspan="9" class="muted">Không có lệnh đang mở.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Closed XAU/USD Trades (SQLite Ledger)</span></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Ticket</th><th>Side</th><th>Lot</th><th>Open</th><th>Close</th><th>PnL (USD)</th><th>Reason</th><th>Closed At</th></tr>
+                </thead>
+                <tbody id="closed-pos-tbody">
+                  <tr><td colspan="8" class="muted">Chưa có lệnh đóng.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: MULTI-MT5 GATEWAYS (ZedTrade-inspired)
+             ================================================================ -->
+        <section id="tab-mt5" class="tab-panel">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/></svg>
+                <span>Multi-MT5 Gateways (Nội bộ Local API &amp; HTTP Bridge)</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btn-mt5-new-local" class="btn btn-primary btn-sm">+ Thêm MT5 Nội bộ (Local)</button>
+                <button id="btn-mt5-new" class="btn btn-sm">+ Thêm HTTP Bridge</button>
+                <button id="btn-mt5-refresh" class="btn btn-sm">Refresh</button>
+              </div>
+            </div>
+            <p class="muted" style="font-size:12.5px;margin-bottom:14px;">
+              Hỗ trợ 2 chế độ kết nối: <strong>MT5 Nội bộ (Local Terminal API)</strong> kết nối trực tiếp MetaTrader 5 cài trên máy qua <span class="mono">/api/mt5/local/*</span> (như bản gốc), và <strong>HTTP Bridge</strong> kết nối nhiều máy chủ MT5 từ xa (vd: <span class="mono">http://103.67.196.219:5080</span>).
+            </p>
+            <div id="mt5-gateway-grid" class="gateway-grid"></div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span id="mt5-form-title">Thêm / Sửa MT5 Gateway</span></div>
+                <button id="btn-mt5-delete" class="btn btn-danger btn-sm" style="display:none;">Xóa Gateway</button>
+              </div>
+              <form id="mt5-form">
+                <input type="hidden" id="mt5-id" value="" />
+                <div class="field" style="margin-bottom:12px;">
+                  <label for="mt5-type">Loại kết nối MT5 (Mặc định: Nội bộ Local)</label>
+                  <select id="mt5-type">
+                    <option value="LOCAL_MT5" selected>MT5 Nội bộ (Local API — Kết nối thẳng MetaTrader 5 trên máy)</option>
+                    <option value="HTTP_BRIDGE">MT5 HTTP Bridge (Remote XauApi, vd: http://103.67.196.219:5080)</option>
+                  </select>
+                </div>
+                <div class="form-grid" style="margin-bottom:12px;">
+                  <div class="field">
+                    <label for="mt5-name">Tên Gateway</label>
+                    <input id="mt5-name" type="text" placeholder="VD: MT5 Nội bộ (Local Terminal)" required />
+                  </div>
+                  <div class="field">
+                    <label for="mt5-symbol">Symbol Vàng (Broker)</label>
+                    <input id="mt5-symbol" type="text" value="XAUUSD" placeholder="XAUUSD / XAUUSDm / GOLD" />
+                  </div>
+                </div>
+
+                <!-- Local MT5 Fields -->
+                <div id="mt5-local-fields">
+                  <div class="field" style="margin-bottom:12px;">
+                    <label for="mt5-terminal-path">Đường dẫn MT5 Terminal (terminal64.exe)</label>
+                    <input id="mt5-terminal-path" type="text" value="C:\Program Files\MetaTrader 5\terminal64.exe" placeholder="C:\Program Files\MetaTrader 5\terminal64.exe" />
+                  </div>
+                  <div class="field" style="margin-bottom:12px;">
+                    <label for="mt5-server">Broker Server (tùy chọn — để trống dùng acc đang mở trên MT5)</label>
+                    <input id="mt5-server" type="text" placeholder="VD: Exness-MT5Trial8" />
+                  </div>
+                </div>
+
+                <!-- HTTP Bridge Fields -->
+                <div id="mt5-http-fields" style="display:none;">
+                  <div class="field" style="margin-bottom:12px;">
+                    <label for="mt5-url">Bridge Base URL</label>
+                    <input id="mt5-url" type="url" placeholder="http://103.67.196.219:5080" />
+                  </div>
+                  <div class="form-grid" style="margin-bottom:12px;">
+                    <div class="field">
+                      <label for="mt5-auth-mode">Auth Mode</label>
+                      <select id="mt5-auth-mode">
+                        <option value="ACCOUNT">ACCOUNT (Username / Password)</option>
+                        <option value="API_KEY">API_KEY (X-API-Key Header)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="mt5-apikey">API Key <span id="mt5-ak-hint" class="muted" style="text-transform:none;"></span></label>
+                      <input id="mt5-apikey" type="password" placeholder="X-API-Key (nếu dùng API_KEY)" autocomplete="off" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-grid" style="margin-bottom:12px;">
+                  <div class="field">
+                    <label for="mt5-username" id="mt5-user-label">MT5 Login ID (tùy chọn)</label>
+                    <input id="mt5-username" type="text" placeholder="Số tài khoản MT5 hoặc username" />
+                  </div>
+                  <div class="field">
+                    <label for="mt5-password">Password <span id="mt5-pw-hint" class="muted" style="text-transform:none;"></span></label>
+                    <input id="mt5-password" type="password" placeholder="Để trống nếu dùng session MT5 local / giữ cũ" autocomplete="off" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;">
+                  <label class="checkbox-field" style="padding-top:0;"><input id="mt5-active" type="checkbox" checked /> Kích hoạt (Active)</label>
+                  <label class="checkbox-field" style="padding-top:0;"><input id="mt5-primary" type="checkbox" /> Đặt làm Primary Data Feed</label>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary">Lưu vào SQLite</button>
+                  <button type="button" id="btn-mt5-test-cur" class="btn">Test Connection</button>
+                </div>
+                <div id="mt5-test-banner" class="test-result-banner"></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span id="mt5-inspect-title">MT5 Accounts &amp; Live Positions</span></div>
+                <span class="mono muted" style="font-size:11.5px;">Chọn 1 Gateway để xem</span>
+              </div>
+              <div id="mt5-accounts-box" style="margin-bottom:14px;">
+                <p class="muted" style="font-size:12.5px;">Nhấn nút <strong>Accounts / Positions</strong> trên thẻ Gateway để kiểm tra danh sách tài khoản MT5 và lệnh XAU/USD đang mở.</p>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Ticket</th><th>Side</th><th>Lot</th><th>Open</th><th>SL / TP</th><th>Profit</th></tr></thead>
+                  <tbody id="mt5-pos-tbody">
+                    <tr><td colspan="6" class="muted">Chưa tải dữ liệu vị thế.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 4: REALISTIC XAU/USD BACKTEST LAB
+             ================================================================ -->
+        <section id="tab-backtest" class="tab-panel">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/></svg>
+                <span>Realistic Spot Gold (XAU/USD) Backtest Simulator</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btn-bt-run" class="btn btn-primary btn-sm">Run Backtest</button>
+                <button id="btn-bt-compare" class="btn btn-sm">Compare A/B/C</button>
+                <button id="btn-bt-csv" class="btn btn-sm">Export CSV</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="bt-strategy">Strategy</label>
+                <select id="bt-strategy">
+                  <option value="supertrend_ai" selected>SuperTrend + AI Filter</option>
+                  <option value="supertrend">SuperTrend Pure (Daily Flip)</option>
+                  <option value="ema_baseline">EMA 20/50 Crossover</option>
+                  <option value="ai_hybrid">AI + Grid DCA</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bt-tf">Timeframe</label>
+                <select id="bt-tf">
+                  <option value="M15" selected>M15 (Intraday)</option>
+                  <option value="H1">H1 (MT5 Gateway)</option>
+                  <option value="H4">H4 (Swing)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bt-source">Data Source</label>
+                <select id="bt-source">
+                  <option value="local" selected>Local XAUUSD CSV Cache</option>
+                  <option value="mt5:primary">Primary MT5 Gateway (Live)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bt-balance">Initial Balance (USD)</label>
+                <input id="bt-balance" type="number" step="500" value="10000" />
+              </div>
+              <div class="field">
+                <label for="bt-lev">Leverage (1:X)</label>
+                <input id="bt-lev" type="number" step="50" min="10" max="2000" value="500" />
+              </div>
+              <div class="field">
+                <label for="bt-lot-mode">Lot Sizing Mode</label>
+                <select id="bt-lot-mode">
+                  <option value="FIXED_LOT" selected>Fixed Lot</option>
+                  <option value="RISK_PCT">Risk % Balance</option>
+                  <option value="RISK_USD">Risk Fixed USD</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bt-lot">Fixed Lot / Risk % / USD</label>
+                <input id="bt-lot" type="number" step="0.01" min="0.01" value="0.05" />
+              </div>
+              <div class="field">
+                <label for="bt-session">Trading Session (UTC)</label>
+                <select id="bt-session">
+                  <option value="ALL" selected>All Sessions (24h)</option>
+                  <option value="LONDON_NY">London + NY (07–21h)</option>
+                  <option value="LONDON">London Only (07–16h)</option>
+                  <option value="NEW_YORK">New York Only (12–21h)</option>
+                  <option value="ASIAN">Asian Only (00–08h)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bt-tp">Take Profit (pts, 0=Flip)</label>
+                <input id="bt-tp" type="number" step="100" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="bt-sl">Stop Loss (pts, 0=Flip)</label>
+                <input id="bt-sl" type="number" step="100" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="bt-spread">Spread (pts)</label>
+                <input id="bt-spread" type="number" step="1" min="0" value="18" />
+              </div>
+              <div class="field">
+                <label for="bt-comm">Commission (\$/lot)</label>
+                <input id="bt-comm" type="number" step="0.5" min="0" value="7" />
+              </div>
+              <div class="field">
+                <label for="bt-st-period">SuperTrend Period</label>
+                <input id="bt-st-period" type="number" min="5" max="30" value="10" />
+              </div>
+              <div class="field">
+                <label for="bt-st-mult">SuperTrend Mult</label>
+                <input id="bt-st-mult" type="number" step="0.1" min="1.0" max="6.0" value="3.0" />
+              </div>
+              <div class="field">
+                <label for="bt-bars">Bars (0=All)</label>
+                <input id="bt-bars" type="number" step="100" min="0" value="1500" />
+              </div>
+              <div class="field">
+                <label for="bt-trail">ATR Trail Mult (0=Off)</label>
+                <input id="bt-trail" type="number" step="0.5" min="0" max="8" value="0" />
+              </div>
+              <label class="checkbox-field"><input id="bt-swap" type="checkbox" checked /> Overnight Swap</label>
+              <label class="checkbox-field"><input id="bt-be" type="checkbox" /> Breakeven (+1R)</label>
+              <label class="checkbox-field"><input id="bt-oos" type="checkbox" /> OOS 30% Only</label>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Net Return</div>
+              <div id="bt-ret" class="kpi-value">--%</div>
+              <div id="bt-net" class="kpi-sub mono">Net: $--</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Sharpe / PF</div>
+              <div id="bt-sharpe" class="kpi-value">--</div>
+              <div id="bt-pf" class="kpi-sub mono">PF: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Max Drawdown</div>
+              <div id="bt-dd" class="kpi-value text-danger">--%</div>
+              <div id="bt-margin" class="kpi-sub mono">Peak Margin: $--</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Trades / Win Rate</div>
+              <div id="bt-trades" class="kpi-value">--</div>
+              <div id="bt-winrate" class="kpi-sub mono">Win: --%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Real Costs (Comm + Swap)</div>
+              <div id="bt-costs" class="kpi-value text-warning">$0.00</div>
+              <div id="bt-source-used" class="kpi-sub mono">Source: --</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div class="card-title"><span>XAU/USD Backtest Signals (Candles + SuperTrend + BUY/SELL)</span></div>
+              <span id="bt-signal-badge" class="pill pill-green">0 signals</span>
+            </div>
+            <div id="bt-signal-chart" class="chart-box"></div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Equity vs Balance Curve</span></div></div>
+              <div id="equity-chart" class="chart-box chart-box-sm"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Monthly PnL Breakdown (YYYY-MM)</span></div></div>
+              <div class="table-wrap" style="max-height:310px;overflow-y:auto;">
+                <table>
+                  <thead><tr><th>Month</th><th>Trades</th><th>Win %</th><th>Gross</th><th>Fees</th><th>Net PnL</th><th>Return</th></tr></thead>
+                  <tbody id="bt-monthly-tbody">
+                    <tr><td colspan="7" class="muted">Chạy Backtest để xem thống kê từng tháng.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="bt-compare-card" style="display:none;margin-bottom:16px;">
+            <div class="card-header"><div class="card-title"><span>A/B/C Strategy Comparison</span></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Strategy</th><th>Return</th><th>Sharpe</th><th>Max DD</th><th>Profit Factor</th><th>Win Rate</th><th>Trades</th></tr></thead>
+                <tbody id="compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Simulated XAU/USD Trade Ledger</span></div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="bt-filter-side" aria-label="Filter trade side" style="background:var(--color-background);border:1px solid var(--color-border);border-radius:6px;color:var(--color-foreground);padding:4px 8px;font-size:12px;">
+                  <option value="ALL">All Sides</option>
+                  <option value="BUY">BUY Only</option>
+                  <option value="SELL">SELL Only</option>
+                </select>
+                <span id="bt-ledger-count" class="mono muted" style="font-size:12px;">0 trades</span>
+              </div>
+            </div>
+            <div class="table-wrap" style="max-height:340px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>#</th><th>Side</th><th>Lot</th><th>Entry</th><th>Exit</th><th>Comm / Swap</th><th>Net PnL</th><th>Reason</th><th>Close Time</th></tr></thead>
+                <tbody id="bt-trades-tbody">
+                  <tr><td colspan="9" class="muted">Chưa có kết quả Backtest.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 5: AI PROVIDERS & ML MODEL LAB (SQLite Dynamic CRUD)
+             ================================================================ -->
+        <section id="tab-ai-lab" class="tab-panel">
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>AI Providers (SQLite — Dynamic Models)</span></div>
+                <div style="display:flex;gap:8px;">
+                  <button id="btn-provider-new" class="btn btn-primary btn-sm">+ Thêm Provider</button>
+                  <button id="btn-provider-local" class="btn btn-sm">Local Only</button>
+                </div>
+              </div>
+              <div id="provider-list" class="provider-list"></div>
+
+              <form id="provider-form" style="border-top:1px solid var(--color-border-subtle);padding-top:14px;">
+                <input type="hidden" id="llm-id" value="" />
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <strong id="provider-form-title" style="font-size:13px;">Thêm AI Provider mới</strong>
+                  <button type="button" id="btn-provider-delete" class="btn btn-danger btn-sm" style="display:none;">Xóa</button>
+                </div>
+                <div class="form-grid" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label for="llm-name">Tên Provider</label>
+                    <input id="llm-name" type="text" placeholder="OpenRouter / Groq / OpenAI / Ollama..." required />
+                  </div>
+                  <div class="field">
+                    <label for="llm-format">API Format</label>
+                    <select id="llm-format">
+                      <option value="openai_compatible">OpenAI-Compatible (/v1/chat/completions)</option>
+                      <option value="gemini">Google Gemini (generativelanguage)</option>
+                      <option value="anthropic">Anthropic Claude (/v1/messages)</option>
+                      <option value="ollama">Ollama Local (/api/chat)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="llm-baseurl">Base URL</label>
+                  <input id="llm-baseurl" type="url" placeholder="https://api.openai.com/v1" required />
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="llm-apikey">API Key <span id="llm-key-hint" class="muted" style="text-transform:none;"></span></label>
+                  <div class="input-with-btn">
+                    <input id="llm-apikey" type="password" placeholder="Nhập API key (để trống nếu giữ key cũ / Ollama)" autocomplete="off" />
+                    <button type="button" id="btn-toggle-key" class="btn btn-sm">Hiện</button>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="llm-model-select">Active Model (Load tự động hoặc nhập thủ công)</label>
+                  <div class="input-with-btn" style="margin-bottom:6px;">
+                    <select id="llm-model-select" style="flex:1;"><option value="">-- Nhấn Load Models hoặc nhập bên dưới --</option></select>
+                    <button type="button" id="btn-load-models" class="btn btn-sm">Load Models</button>
+                  </div>
+                  <div class="input-with-btn">
+                    <input id="llm-model-custom" type="text" placeholder="Nhập Model ID tùy ý (vd: gpt-4o-mini, gemini-2.5-flash...)" />
+                    <button type="button" id="btn-add-model" class="btn btn-sm">+ Thêm Model</button>
+                  </div>
+                  <div id="llm-model-chips" class="chip-list" style="margin-top:8px;"></div>
+                </div>
+                <div class="form-grid" style="margin-bottom:12px;">
+                  <div class="field"><label for="llm-temp">Temp</label><input id="llm-temp" type="number" step="0.05" min="0" max="1.5" value="0.2" /></div>
+                  <div class="field"><label for="llm-weight">Ensemble Weight</label><input id="llm-weight" type="number" step="0.05" min="0" max="0.5" value="0.20" /></div>
+                  <label class="checkbox-field"><input id="llm-set-active" type="checkbox" checked /> Kích hoạt ngay</label>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary">Lưu vào SQLite</button>
+                  <button type="button" id="btn-llm-test" class="btn">Test Connect</button>
+                </div>
+                <div id="llm-test-banner" class="test-result-banner"></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>Live XAU/USD AI Analyst</span></div>
+                <span id="llm-live-badge" class="pill pill-blue">Local Quant</span>
+              </div>
+              <div class="field" style="margin-bottom:10px;">
+                <label for="llm-question">Hỏi AI về thị trường XAU/USD hiện tại</label>
+                <div class="input-with-btn">
+                  <input id="llm-question" type="text" placeholder="VD: Đánh giá xu hướng XAU/USD phiên London/NY và vùng SL/TP hợp lý..." />
+                  <button id="btn-llm-ask" class="btn btn-primary">Phân tích</button>
+                </div>
+              </div>
+              <div class="preset-row">
+                <button type="button" class="preset-chip" data-q="Phân tích nhanh xu hướng XAU/USD hiện tại, đưa ra vùng Entry, SL và TP cụ thể.">Nhận định Entry/SL/TP</button>
+                <button type="button" class="preset-chip" data-q="Rủi ro vĩ mô USD và vùng đảo chiều SuperTrend trên XAU/USD là gì?">Rủi ro &amp; Đảo chiều</button>
+              </div>
+              <div id="llm-output-panel" class="feed-item" style="background:var(--color-background);margin-bottom:12px;">
+                <div class="feed-meta"><strong id="llm-out-verdict" class="mono">NEUTRAL</strong><span id="llm-out-meta" class="mono">--</span></div>
+                <div id="llm-out-warning" class="test-result-banner" style="margin:6px 0 8px;"></div>
+                <div id="llm-out-summary" style="font-size:13px;line-height:1.6;margin-bottom:8px;white-space:pre-line;">Chưa chạy phân tích. Nhập câu hỏi và nhấn "Phân tích" hoặc Enter.</div>
+                <ul id="llm-out-bullets" style="font-size:12px;color:#CBD5E1;padding-left:18px;margin-bottom:8px;"></ul>
+                <div id="llm-out-risk" class="muted" style="font-size:12px;margin-bottom:8px;"></div>
+                <div class="sr-levels">
+                  <div class="sr-box"><div class="kpi-label">Support</div><div id="llm-out-sup" class="mono text-accent" style="font-weight:700;">--</div></div>
+                  <div class="sr-box"><div class="kpi-label">Resistance</div><div id="llm-out-res" class="mono text-danger" style="font-weight:700;">--</div></div>
+                </div>
+              </div>
+
+              <div id="llm-chat-feed" class="feed-list" style="max-height:200px;margin-bottom:16px;"></div>
+
+              <div class="card-header" style="padding-top:8px;">
+                <div class="card-title"><span>ML Quant Model &amp; 5-Fold CV Benchmark</span></div>
+                <div style="display:flex;gap:6px;">
+                  <button id="btn-train" class="btn btn-sm">Retrain ML</button>
+                  <button id="btn-benchmark" class="btn btn-sm">Run 5-Fold CV</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>ROC-AUC</th></tr></thead>
+                  <tbody id="benchmark-tbody">
+                    <tr><td colspan="4" class="muted">Nhấn "Run 5-Fold CV" để so sánh các mô hình ML trên 24 đặc trưng dừng.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 6: SETTINGS & ALERTS (100% SQLite — ZERO .env!)
+             ================================================================ -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="grid-equal">
+            <!-- Telegram Multi-Channel -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span>Telegram Alert Channels (SQLite)</span>
+                </div>
+                <button id="btn-tg-new" class="btn btn-sm">+ Kênh mới</button>
+              </div>
+              <div id="tg-list" class="provider-list"></div>
+
+              <form id="tg-form" style="border-top:1px solid var(--color-border-subtle);padding-top:12px;">
+                <input type="hidden" id="tg-id" value="" />
+                <div class="form-grid" style="margin-bottom:10px;">
+                  <div class="field"><label for="tg-name">Tên kênh</label><input id="tg-name" type="text" placeholder="VD: XAU Signal Group" required /></div>
+                  <div class="field"><label for="tg-chat">Chat ID</label><input id="tg-chat" type="text" placeholder="-1001234567890" required /></div>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="tg-token">Bot Token <span id="tg-token-hint" class="muted" style="text-transform:none;"></span></label>
+                  <input id="tg-token" type="password" placeholder="123456789:AAH..." autocomplete="off" />
+                </div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;">
+                  <label class="checkbox-field" style="padding-top:0;"><input id="tg-sig" type="checkbox" checked /> Signals</label>
+                  <label class="checkbox-field" style="padding-top:0;"><input id="tg-trd" type="checkbox" checked /> Trades</label>
+                  <label class="checkbox-field" style="padding-top:0;"><input id="tg-nws" type="checkbox" checked /> News</label>
+                  <label class="checkbox-field" style="padding-top:0;"><input id="tg-active" type="checkbox" checked /> Active</label>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Lưu Telegram</button>
+                  <button type="button" id="btn-tg-test" class="btn btn-sm">Gửi tin nhắn Test</button>
+                </div>
+                <div id="tg-test-banner" class="test-result-banner"></div>
+              </form>
+            </div>
+
+            <!-- News Keys & Gold NLP Tester -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>Macro News API Keys &amp; Gold NLP</span></div>
+              </div>
+              <form id="news-keys-form" style="margin-bottom:16px;">
+                <div class="form-grid" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label for="nk-finnhub">Finnhub API Key <span id="nk-fh-hint" class="muted" style="text-transform:none;"></span></label>
+                    <input id="nk-finnhub" type="password" placeholder="Nhập Finnhub key (tùy chọn)" autocomplete="off" />
+                  </div>
+                  <div class="field">
+                    <label for="nk-newsapi">NewsAPI Key <span id="nk-na-hint" class="muted" style="text-transform:none;"></span></label>
+                    <input id="nk-newsapi" type="password" placeholder="Nhập NewsAPI key (tùy chọn)" autocomplete="off" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Lưu News Keys (SQLite)</button>
+              </form>
+
+              <div class="field" style="margin-bottom:8px;">
+                <label for="nlp-input">Test chấm điểm tin vĩ mô XAU/USD</label>
+                <div class="input-with-btn">
+                  <input id="nlp-input" type="text" placeholder="VD: Fed signals 50bps rate cut as US CPI cools..." />
+                  <button id="btn-nlp-score" class="btn btn-sm">Score</button>
+                </div>
+              </div>
+              <div id="nlp-result" class="reason-box" style="margin-bottom:12px;">Nhập 1 tiêu đề tin vĩ mô để kiểm tra điểm tác động lên Vàng.</div>
+              <div class="table-wrap" style="max-height:190px;overflow-y:auto;">
+                <table>
+                  <thead><tr><th>USD Event (ForexFactory)</th><th>Impact</th><th>Time</th><th>Actual / Fcst</th></tr></thead>
+                  <tbody id="calendar-tbody">
+                    <tr><td colspan="4" class="muted">Đang tải lịch kinh tế USD...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account & Portal Users -->
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Đổi mật khẩu tài khoản</span></div></div>
+              <form id="pw-form" class="form-grid">
+                <div class="field"><label for="pw-old">Mật khẩu hiện tại</label><input id="pw-old" type="password" required /></div>
+                <div class="field"><label for="pw-new">Mật khẩu mới (≥6 ký tự)</label><input id="pw-new" type="password" minlength="6" required /></div>
+                <div class="field" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Cập nhật mật khẩu</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card" id="users-admin-card">
+              <div class="card-header"><div class="card-title"><span>Quản lý tài khoản Portal (SQLite)</span></div></div>
+              <form id="user-create-form" class="form-grid" style="margin-bottom:12px;">
+                <div class="field"><label for="u-name">Username</label><input id="u-name" type="text" minlength="3" required /></div>
+                <div class="field"><label for="u-pass">Password</label><input id="u-pass" type="password" minlength="6" required /></div>
+                <div class="field"><label for="u-role">Role</label>
+                  <select id="u-role"><option value="USER">USER</option><option value="ADMIN">ADMIN</option></select>
+                </div>
+                <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">+ Tạo User</button></div>
+              </form>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Username</th><th>Display</th><th>Role</th><th>Action</th></tr></thead>
+                  <tbody id="users-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/js/portal.js?v=20261204"></script>
+</body>
+</html>

@@ -141,6 +141,7 @@ void SetButton(long chart_id, string name, string text, int x, int y, int w, int
    ObjectSetString(chart_id, name, OBJPROP_FONT, "Segoe UI");
    ObjectSetInteger(chart_id, name, OBJPROP_SELECTABLE, false);
    ObjectSetInteger(chart_id, name, OBJPROP_STATE, false);
+   ObjectSetInteger(chart_id, name, OBJPROP_ZORDER, 10);
 }
 
 void DrawDashboard(){
@@ -150,9 +151,12 @@ void DrawDashboard(){
 
   long chart_id=ChartID();
   int font_size=(Dashboard_FontSize==CO_NHO?8:(Dashboard_FontSize==CO_VUA?10:12));
-  int line_h=(int)(font_size * 1.8); color txt=clrBlack, posC=clrForestGreen, negC=clrFireBrick, sep=clrDimGray;
+  int chart_h=(int)ChartGetInteger(chart_id, CHART_HEIGHT_IN_PIXELS);
+  int min_line_h=(int)(font_size * 1.5);
+  int line_h=MathMax(min_line_h, (chart_h - 185) / 29);
+  color txt=clrBlack, posC=clrForestGreen, negC=clrFireBrick, sep=clrDimGray;
 
-  int panel_w=290, x=16, y=16; int x_val=panel_w-20;
+  int panel_w=360, x=16, y=28; int x_val=panel_w-16;
 
   double bal=AccountInfoDouble(ACCOUNT_BALANCE), eq=AccountInfoDouble(ACCOUNT_EQUITY);
   double total_pnl=eq-bal; int nB=CountPositionsByType(POSITION_TYPE_BUY), nS=CountPositionsByType(POSITION_TYPE_SELL);
@@ -169,15 +173,15 @@ void DrawDashboard(){
    ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_CORNER, CORNER_LEFT_UPPER);
    ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_XDISTANCE, 0);
    ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_YDISTANCE, 0);
-   ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_XSIZE, panel_w + 30);
-   ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_YSIZE, ChartGetInteger(chart_id, CHART_HEIGHT_IN_PIXELS));
+   ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_XSIZE, panel_w + 24);
+   ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_YSIZE, chart_h);
    ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_BGCOLOR, clrWhiteSmoke);
    ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_BORDER_TYPE, BORDER_FLAT);
    ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_COLOR, clrSilver); // Border color
    ObjectSetInteger(chart_id, "VC_DASH_BG", OBJPROP_BACK, false); // Nằm đè lên trên nến, không bị trong suốt
 
    // --- Title ---
-  SetLabel(chart_id,"VC_LBL_TITLE",L("EA_TITLE"),x,yy,CORNER_LEFT_UPPER,txt,font_size+1); yy+=line_h+4;
+  SetLabel(chart_id,"VC_LBL_TITLE",L("EA_TITLE"),x,yy,CORNER_LEFT_UPPER,txt,font_size); yy+=line_h+2;
   SetLabel(chart_id,"VC_LBL_EXP","VQuant HFT System",x,yy,CORNER_LEFT_UPPER,clrDimGray,font_size); yy+=line_h+4;
 
   // --- Account Data ---
@@ -330,23 +334,23 @@ void DrawDashboard(){
   int up_h = (int)(uptime_sec / 3600);
   int up_m = (int)((uptime_sec % 3600) / 60);
   SetLabel(chart_id,"VC_LBL_UP_L","Uptime:",x,yy,CORNER_LEFT_UPPER,clrDimGray,font_size);
-  SetLabel(chart_id,"VC_LBL_UP_V",StringFormat("%dh %dm", up_h, up_m),x+x_val,yy,CORNER_LEFT_UPPER,clrDimGray,font_size,"Tahoma",1); yy+=line_h+8;
+  SetLabel(chart_id,"VC_LBL_UP_V",StringFormat("%dh %dm", up_h, up_m),x+x_val,yy,CORNER_LEFT_UPPER,clrDimGray,font_size,"Tahoma",1); yy+=line_h+2;
 
   // --- Copyright ---
-  SetLabel(chart_id,"VC_LBL_COPY","Ban quyen: Nguyen Manh Cuong _ B22DCCN099",x,yy,CORNER_LEFT_UPPER,clrSilver,font_size-1,"Tahoma",0); yy+=line_h;
+  SetLabel(chart_id,"VC_LBL_COPY","Ban quyen: Nguyen Manh Cuong _ B22DCCN099",x,yy,CORNER_LEFT_UPPER,clrSilver,MathMax(7, font_size-2),"Tahoma",0); yy+=line_h;
 
   // --- INTERACTIVE BUTTONS ---
-  yy += 6;
+  yy = MathMin(yy + 4, chart_h - 66);
   string btn_mode_text = (Trading_Mode==CHE_DO_BUY_VA_SELL?"MODE: BUY & SELL":(Trading_Mode==CHE_DO_CHI_BUY?"MODE: ONLY BUY":"MODE: ONLY SELL"));
   color btn_mode_bg = (Trading_Mode==CHE_DO_BUY_VA_SELL? C'40,60,90' : (Trading_Mode==CHE_DO_CHI_BUY? C'20,80,40' : C'120,40,40'));
-  SetButton(chart_id, "VC_BTN_MODE", btn_mode_text, x, yy, 130, 22, btn_mode_bg, clrWhite, 8);
+  SetButton(chart_id, "VC_BTN_MODE", btn_mode_text, x, yy, 169, 26, btn_mode_bg, clrWhite, 8);
   
   string btn_ai_text = (g_runtime_AI_Bridge ? "AI: ON (FILTER)" : "AI: OFF (FREE)");
   color btn_ai_bg = (g_runtime_AI_Bridge ? C'20,100,50' : C'120,50,50');
-  SetButton(chart_id, "VC_BTN_AI", btn_ai_text, x + 135, yy, 125, 22, btn_ai_bg, clrWhite, 8);
+  SetButton(chart_id, "VC_BTN_AI", btn_ai_text, x + 175, yy, 169, 26, btn_ai_bg, clrWhite, 8);
   
-  yy += 25;
-  SetButton(chart_id, "VC_BTN_CLOSE_ALL", "⚠️ DONG TAT CA LENH (CLOSE ALL)", x, yy, 260, 22, C'160,30,30', clrWhite, 8);
+  yy += 30;
+  SetButton(chart_id, "VC_BTN_CLOSE_ALL", "⚠️ DONG TAT CA LENH (CLOSE ALL)", x, yy, 344, 26, C'160,30,30', clrWhite, 8);
 
   ChartRedraw(chart_id);
 }

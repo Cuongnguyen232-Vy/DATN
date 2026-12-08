@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập — VQuant XAU/USD AI Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/portal.css" />
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card" aria-label="Đăng nhập VQuant Portal">
+      <div class="login-brand">
+        <div class="brand-mark">VQ</div>
+        <div>
+          <div class="brand-title">VQUANT XAU/USD</div>
+          <div class="brand-sub">Spot Gold AI Quant &amp; Multi-MT5 Portal</div>
+        </div>
+      </div>
+
+      <h1 style="font-size:18px;font-weight:700;margin-bottom:6px;">Đăng nhập hệ thống</h1>
+      <p class="muted" style="font-size:13px;margin-bottom:18px;">
+        Mọi cấu hình (MT5 Gateways, AI Providers, Telegram, Risk) lưu trực tiếp trong SQLite.
+      </p>
+
+      <form id="login-form" novalidate>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="login-username">Tên đăng nhập</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" value="admin" required />
+        </div>
+        <div class="field" style="margin-bottom:18px;">
+          <label for="login-password">Mật khẩu</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+
+        <div id="login-error" class="test-result-banner err" style="margin-top:0;margin-bottom:14px;" role="alert"></div>
+
+        <button id="login-submit" type="submit" class="btn btn-primary" style="width:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Đăng nhập Portal
+        </button>
+      </form>
+
+      <div class="login-hint">
+        Tài khoản mặc định (lần đầu khởi tạo SQLite):<br />
+        <span class="mono" style="color:var(--color-foreground);">admin</span> / <span class="mono" style="color:var(--color-accent);">admin123</span>
+        — Đổi mật khẩu trong tab <strong>Settings</strong> sau khi đăng nhập.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const errBox = document.getElementById("login-error");
+    const btn = document.getElementById("login-submit");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.style.display = "none";
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      if (!username || !password) {
+        errBox.textContent = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+        errBox.style.display = "block";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Đang xác thực...";
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.detail || "Đăng nhập thất bại.");
+        }
+        window.location.href = "/";
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Đăng nhập Portal";
+      }
+    });
+  </script>
+</body>
+</html>

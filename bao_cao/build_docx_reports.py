@@ -7,12 +7,73 @@ Author: Nguyễn Mạnh Cường - B22DCCN099
 
 import os
 import re
+import tempfile
 import docx
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.oxml import parse_xml
-from docx.oxml.ns import nsdecls
+from docx.oxml import parse_xml, OxmlElement
+from docx.oxml.ns import nsdecls, qn
+
+
+def append_field(paragraph, instruction):
+    begin = OxmlElement('w:fldChar')
+    begin.set(qn('w:fldCharType'), 'begin')
+    paragraph.add_run()._r.append(begin)
+    code = OxmlElement('w:instrText')
+    code.set(qn('xml:space'), 'preserve')
+    code.text = ' ' + instruction + ' '
+    paragraph.add_run()._r.append(code)
+    separate = OxmlElement('w:fldChar')
+    separate.set(qn('w:fldCharType'), 'separate')
+    paragraph.add_run()._r.append(separate)
+    end = OxmlElement('w:fldChar')
+    end.set(qn('w:fldCharType'), 'end')
+    paragraph.add_run()._r.append(end)
+
+
+def finalize_report_layout(doc):
+    """Fit table columns deliberately and keep short rows intact across pages."""
+    for table in doc.tables:
+        header = [cell.text for cell in table.rows[0].cells]
+        count = len(header)
+        widths = None
+        if count == 5 and 'Tên đặc trưng' in header:
+            widths = [.45, 1.40, .95, 2.15, 1.35]
+        elif count == 3 and header[0] == 'Nhóm':
+            widths = [1.3, 4.25, .75]
+        elif count == 3 and 'Từ viết tắt' in header:
+            widths = [.45, 1.2, 4.65]
+        elif count == 2:
+            widths = [1.35, 4.95] if header[0] == 'Trường thông tin' else [2.2, 4.1]
+        elif count == 7:
+            widths = [1.75, .65, .70, .70, .70, .90, .95]
+        elif count == 6:
+            widths = [1.8, .65, 1.1, .9, .95, .9]
+        elif count == 5 and 'Tên bảng' in header:
+            widths = [.3, 1.15, 1.1, 1.35, 2.4]
+        elif count == 3:
+            widths = [1.35, 2.45, 2.5]
+        elif count == 4:
+            widths = [1.35, 1.6, 1.6, 1.75]
+        if widths:
+            table.autofit = False
+            for col, width in zip(table.columns, widths):
+                col.width = Inches(width)
+            for row in table.rows:
+                for cell, width in zip(row.cells, widths):
+                    cell.width = Inches(width)
+        for row in table.rows:
+            cant_split = OxmlElement('w:cantSplit')
+            row._tr.get_or_add_trPr().append(cant_split)
+    for p in doc.paragraphs:
+        if p.style.name == 'Table Caption' and not re.match(r'^Bảng\s+\d+\.\d+\s*:', p.text):
+            p.style = doc.styles['Normal']
+            p.paragraph_format.keep_with_next = False
+    for name in ('Heading 3', 'Heading 4', 'Heading 5'):
+        doc.styles[name].font.color.rgb = RGBColor(0, 0, 0)
+    for border in doc.styles['Title'].element.xpath('./w:pPr/w:pBdr/w:bottom'):
+        border.set(qn('w:val'), 'nil')
 
 
 def clean_xml_string(s):
@@ -43,7 +104,7 @@ def set_cell_margins(cell, top=100, bottom=100, left=150, right=150):
     tcPr.append(tcMar)
 
 
-def apply_ptit_page_setup(doc):
+def apply_ptit_page_setup(doc, footer_label="Nguyễn Mạnh Cường (B22DCCN099) — Khóa luận tốt nghiệp Đại học"):
     """Thiết lập kích thước trang và căn lề chuẩn PTIT (Top: 2cm, Bottom: 2cm, Left: 3cm, Right: 2cm)"""
     for section in doc.sections:
         section.page_width = Inches(8.27)    # A4 Width: 21.0 cm
@@ -65,15 +126,17 @@ def apply_ptit_page_setup(doc):
         footer = section.footer
         fp = footer.paragraphs[0]
         fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        frun = fp.add_run("Nguyễn Mạnh Cường (B22DCCN099) — Báo cáo tiến độ Khóa luận tốt nghiệp")
+        frun = fp.add_run(footer_label)
         frun.font.name = "Times New Roman"
         frun.font.size = Pt(8.5)
         frun.font.italic = True
         frun.font.color.rgb = RGBColor(120, 120, 120)
+        fp.add_run('  |  ')
+        append_field(fp, 'PAGE')
 
 
-def add_cover_box(doc, chapter_title):
-    """Tạo khung bìa báo cáo tiến độ chuẩn PTIT"""
+def add_cover_box(doc, chapter_title, report_heading="BÁO CÁO ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC"):
+    """Tạo khung bìa báo cáo chuẩn PTIT"""
     p_inst = doc.add_paragraph()
     p_inst.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_inst = p_inst.add_run("HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\nKHOA CÔNG NGHỆ THÔNG TIN 1\n")
@@ -94,7 +157,7 @@ def add_cover_box(doc, chapter_title):
 
     p_rpt = doc.add_paragraph()
     p_rpt.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r_rpt = p_rpt.add_run("BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC")
+    r_rpt = p_rpt.add_run(report_heading)
     r_rpt.font.name = "Times New Roman"
     r_rpt.font.size = Pt(15)
     r_rpt.font.bold = True
@@ -119,7 +182,7 @@ def add_cover_box(doc, chapter_title):
         ("Sinh viên thực hiện:", "Nguyễn Mạnh Cường"),
         ("Mã sinh viên / Lớp:", "B22DCCN099   |   Lớp: D22CNPM02"),
         ("Ngành đào tạo:", "Công nghệ thông tin (Hệ Đại học chính quy 2022 - 2027)"),
-        ("Giảng viên hướng dẫn:", "ThS. / TS. (Bộ môn Công nghệ Phần mềm)"),
+        ("Giảng viên hướng dẫn:", "ThS. Nguyễn Mai Trang"),
     ]
 
     col_widths = [Inches(1.8), Inches(4.5)]
@@ -253,7 +316,8 @@ def add_abbreviations_table(doc):
 
 
 def format_cell_paragraph(p, text, font_size_pt=10, is_first_col=False):
-    """Định dạng văn bản trong ô bảng: hỗ trợ bold, italic, code và inline math $...$"""
+    """Định dạng văn bản trong ô bảng: hỗ trợ bold, italic, code, xuống dòng <br> và inline math $...$"""
+    text = text.replace("<br/>", "\n").replace("<br />", "\n").replace("<br>", "\n").replace("&nbsp;", " ")
     parts = re.split(r'(\*\*.*?\*\*|\*.*?\*|`.*?`|\$[^\$]+\$)', text)
     for part in parts:
         if not part:
@@ -304,7 +368,7 @@ def format_body_paragraph(p, text, is_intro=False):
     p.paragraph_format.first_line_indent = Inches(0.39)
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
-    parts = re.split(r'(\*\*.*?\*\*|\*.*?\*|\$[^\$]+\$)', text)
+    parts = re.split(r'(\*\*.*?\*\*|\*.*?\*|`.*?`|\$[^\$]+\$)', text)
     for part in parts:
         if not part:
             continue
@@ -318,6 +382,10 @@ def format_body_paragraph(p, text, is_intro=False):
             run.font.name = "Times New Roman"
             run.font.size = Pt(13)
             run.font.italic = True
+        elif part.startswith('`') and part.endswith('`'):
+            run = p.add_run(clean_xml_string(part[1:-1]))
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(12)
         elif part.startswith('$') and part.endswith('$'):
             math_content = part[1:-1]
             runs = parse_formula_to_runs(math_content)
@@ -343,7 +411,8 @@ def format_body_paragraph(p, text, is_intro=False):
 
 def format_heading(doc, text, level):
     """Định dạng các cấp tiêu đề chuẩn PTIT"""
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style=f'Heading {min(level, 5)}')
+    p.paragraph_format.keep_with_next = True
     p.paragraph_format.space_before = Pt(12 if level <= 2 else 8)
     p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.first_line_indent = Inches(0)
@@ -369,7 +438,7 @@ def format_heading(doc, text, level):
         run.font.size = Pt(13)
         run.font.bold = True
         run.font.italic = True
-    elif level == 4:
+    elif level >= 4:
         run = p.add_run(clean_text)
         run.font.name = "Times New Roman"
         run.font.size = Pt(13)
@@ -485,6 +554,8 @@ def parse_formula_to_runs(latex_str):
         (r'\approx', '≈'), (r'\ge', '≥'), (r'\le', '≤'), (r'\ne', '≠'),
         (r'\sum', '∑'), (r'\max', 'max'), (r'\min', 'min'),
         (r'\tanh', 'tanh'), (r'\log', 'log'), (r'\ln', 'ln'),
+        (r'\sin', 'sin'), (r'\cos', 'cos'), (r'\pi', 'π'),
+        (r'\in', '∈'), (r'\pm', '±'), (r'\bar{r}', 'r̄'),
         (r'\tilde{h}', 'h̃'), (r'\tilde', '~'),
         (r'\hat{y}', 'ŷ'), (r'\hat', '^'),
         (r'\overrightarrow{h}', 'h⃗'), (r'\overleftarrow{h}', 'h⃖'), (r'\vec{h}', 'h⃗'),
@@ -554,6 +625,9 @@ def add_math_formula(doc, formula_text, eq_number=None):
 
     for idx, line in enumerate(lines):
         p = doc.add_paragraph()
+        p.paragraph_format.keep_together = True
+        p.paragraph_format.keep_with_next = idx < len(lines) - 1
+        line = line.replace('&', '')
         p.paragraph_format.first_line_indent = Inches(0)
         p.paragraph_format.space_before = Pt(3 if idx > 0 else 6)
         p.paragraph_format.space_after = Pt(3 if idx < len(lines) - 1 else 6)
@@ -588,14 +662,23 @@ def add_math_formula(doc, formula_text, eq_number=None):
 def add_image_figure(doc, img_path, caption, width_inch=5.5):
     """Chèn hình ảnh kèm chú thích chuẩn PTIT"""
     if os.path.exists(img_path):
+        if os.path.basename(img_path).startswith('review_') or 'uml_verified' in img_path:
+            width_inch = 6.2
+        from PIL import Image
+        with Image.open(img_path) as image:
+            width_inch = min(width_inch, 7.8 * image.width / image.height)
         p_img = doc.add_paragraph()
         p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_img.paragraph_format.space_before = Pt(6)
         p_img.paragraph_format.space_after = Pt(2)
         p_img.paragraph_format.first_line_indent = Inches(0)
+        p_img.paragraph_format.keep_with_next = True
         p_img.add_run().add_picture(img_path, width=Inches(width_inch))
 
         p_cap = doc.add_paragraph()
+        if 'Figure Caption' not in doc.styles:
+            doc.styles.add_style('Figure Caption', 1)
+        p_cap.style = doc.styles['Figure Caption']
         p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_cap.paragraph_format.space_before = Pt(2)
         p_cap.paragraph_format.space_after = Pt(8)
@@ -649,6 +732,9 @@ def parse_and_write_markdown(doc, md_file_path, chapter_num=1):
         tbl.autofit = True
 
         for r_idx, row in enumerate(rows_data):
+            if r_idx == 0:
+                repeat = OxmlElement('w:tblHeader')
+                tbl.rows[r_idx]._tr.get_or_add_trPr().append(repeat)
             for c_idx, val in enumerate(row):
                 if c_idx >= num_cols:
                     break
@@ -773,17 +859,48 @@ def parse_and_write_markdown(doc, md_file_path, chapter_num=1):
             format_heading(doc, raw[4:].strip(), 3)
         elif raw.startswith('#### '):
             format_heading(doc, raw[5:].strip(), 4)
+        elif raw.startswith('##### '):
+            format_heading(doc, raw[6:].strip(), 5)
         elif raw.startswith('*') and raw.endswith('*') and not raw.startswith('**'):
             p = doc.add_paragraph()
             format_body_paragraph(p, raw[1:-1].strip(), is_intro=True)
         elif raw.startswith('> '):
-            p = doc.add_paragraph()
-            p.paragraph_format.first_line_indent = Inches(0.2)
-            run = p.add_run(clean_xml_string(raw[2:].strip()))
-            run.font.name = "Times New Roman"
-            run.font.size = Pt(12)
-            run.font.italic = True
-            run.font.color.rgb = RGBColor(40, 40, 40)
+            txt_q = clean_xml_string(raw[2:].strip())
+            if txt_q.startswith('[CHÈN HÌNH'):
+                tbl_ph = doc.add_table(rows=1, cols=1)
+                tbl_ph.alignment = WD_TABLE_ALIGNMENT.CENTER
+                cell_ph = tbl_ph.cell(0, 0)
+                set_cell_background(cell_ph, "FFF8E1")
+                set_cell_margins(cell_ph, top=160, bottom=160, left=200, right=200)
+                tcPr = cell_ph._tc.get_or_add_tcPr()
+                tcBorders = parse_xml(
+                    f'<w:tcBorders {nsdecls("w")}>'
+                    f'<w:top w:val="dashed" w:sz="6" w:space="0" w:color="D97706"/>'
+                    f'<w:left w:val="dashed" w:sz="6" w:space="0" w:color="D97706"/>'
+                    f'<w:bottom w:val="dashed" w:sz="6" w:space="0" w:color="D97706"/>'
+                    f'<w:right w:val="dashed" w:sz="6" w:space="0" w:color="D97706"/>'
+                    f'</w:tcBorders>'
+                )
+                tcPr.append(tcBorders)
+                p_ph = cell_ph.paragraphs[0]
+                p_ph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                r_ph = p_ph.add_run(txt_q)
+                r_ph.font.name = "Times New Roman"
+                r_ph.font.size = Pt(11.5)
+                r_ph.font.bold = True
+                r_ph.font.italic = True
+                r_ph.font.color.rgb = RGBColor(146, 64, 14)
+                p_sp = doc.add_paragraph()
+                p_sp.paragraph_format.space_before = Pt(0)
+                p_sp.paragraph_format.space_after = Pt(4)
+            else:
+                p = doc.add_paragraph()
+                p.paragraph_format.first_line_indent = Inches(0.2)
+                run = p.add_run(txt_q)
+                run.font.name = "Times New Roman"
+                run.font.size = Pt(12)
+                run.font.italic = True
+                run.font.color.rgb = RGBColor(40, 40, 40)
         elif raw.startswith('- ') or raw.startswith('* '):
             p = doc.add_paragraph()
             p.paragraph_format.line_spacing = 1.3
@@ -809,14 +926,105 @@ def parse_and_write_markdown(doc, md_file_path, chapter_num=1):
 
 def safe_save(doc, target_path):
     """Lưu file Word an toàn, nếu file đang mở thì lưu file thay thế"""
+    fd, temp_path = tempfile.mkstemp(prefix='report-', suffix='.docx', dir=os.path.dirname(target_path))
+    os.close(fd)
     try:
-        doc.save(target_path)
+        doc.save(temp_path)
+        try:
+            os.replace(temp_path, target_path)
+        except PermissionError:
+            target_path = target_path.replace('.docx', '_moinhat.docx')
+            os.replace(temp_path, target_path)
         print(f"[OK] Da tao thanh cong file: {target_path}")
-    except PermissionError:
-        alt_path = target_path.replace(".docx", "_moinhat.docx")
-        doc.save(alt_path)
-        print(f"[CANH BAO] File {os.path.basename(target_path)} dang duoc mo trong Word.")
-        print(f"[OK] Da luu ban moi nhat vao file: {alt_path}")
+        return target_path
+    finally:
+        if os.path.exists(temp_path):
+            os.unlink(temp_path)
+
+
+BASE_BAO_CAO = os.path.dirname(os.path.abspath(__file__))
+
+
+def add_front_matter(doc):
+    """Thêm Lời cam đoan, Lời cảm ơn và Hướng dẫn cập nhật Mục lục tự động"""
+    # Lời cam đoan
+    format_heading(doc, "LỜI CAM ĐOAN", 1)
+    p1 = doc.add_paragraph()
+    format_body_paragraph(
+        p1,
+        "Em xin cam đoan toàn bộ nội dung trong báo cáo Khóa luận tốt nghiệp với đề tài "
+        "\"Xây dựng hệ thống hỗ trợ ra quyết định giao dịch tài chính sử dụng dữ liệu chuỗi thời gian\" "
+        "là kết quả nghiên cứu, thiết kế và triển khai trung thực dưới sự hướng dẫn của Giảng viên hướng dẫn. "
+        "Các kết quả tái lập được ghi nhận từ dữ liệu, cấu hình và bộ kiểm thử nêu trong báo cáo; "
+        "ảnh và số liệu vận hành trước chỉnh sửa được nhận diện riêng là hồ sơ lịch sử. "
+        "Các tài liệu tham khảo được dẫn nguồn, không sao chép bất hợp pháp từ các công trình khác."
+    )
+    p_sig = doc.add_paragraph()
+    p_sig.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    r_sig = p_sig.add_run("\nHà Nội, tháng 12 năm 2026\nSinh viên thực hiện\n\n\n\nNguyễn Mạnh Cường")
+    r_sig.font.name = "Times New Roman"
+    r_sig.font.size = Pt(12.5)
+    r_sig.font.italic = True
+
+    doc.add_page_break()
+
+    # Lời cảm ơn
+    format_heading(doc, "LỜI CẢM ƠN", 1)
+    p2 = doc.add_paragraph()
+    format_body_paragraph(
+        p2,
+        "Em xin bày tỏ lòng biết ơn sâu sắc tới Quý Thầy, Cô Khoa Công nghệ Thông tin 1 – Học viện Công nghệ "
+        "Bưu chính Viễn thông đã tận tình giảng dạy, truyền đạt kiến thức nền tảng và kỹ năng nghề nghiệp trong "
+        "suốt quá trình học tập tại trường. Đặc biệt, em xin gửi lời cảm ơn chân thành tới Giảng viên hướng dẫn "
+        "đã định hướng khoa học, góp ý chi tiết và tạo điều kiện thuận lợi để em hoàn thành đồ án tốt nghiệp này."
+    )
+    p3 = doc.add_paragraph()
+    format_body_paragraph(
+        p3,
+        "Em cũng xin cảm ơn gia đình và bạn bè đã luôn đồng hành, động viên và hỗ trợ em trong suốt thời gian "
+        "nghiên cứu và thực hiện khóa luận. Mặc dù đã nỗ lực hết mình, báo cáo khó tránh khỏi những thiếu sót nhất định; "
+        "em rất mong nhận được ý kiến đóng góp quý báu của Quý Thầy, Cô để hệ thống ngày càng hoàn thiện hơn."
+    )
+
+    doc.add_page_break()
+
+    # Mục lục tự động
+    format_heading(doc, "MỤC LỤC", 1).style = doc.styles['Title']
+    p_toc = doc.add_paragraph()
+    append_field(p_toc, 'TOC \\o "1-3" \\h \\z')
+    doc.add_page_break()
+    format_heading(doc, 'DANH MỤC HÌNH VẼ', 1).style = doc.styles['Title']
+    append_field(doc.add_paragraph(), 'TOC \\t "Figure Caption,1" \\h \\z')
+    doc.add_page_break()
+    format_heading(doc, 'DANH MỤC BẢNG BIỂU', 1).style = doc.styles['Title']
+    append_field(doc.add_paragraph(), 'TOC \\t "Table Caption,1" \\h \\z')
+
+    doc.add_page_break()
+
+
+def add_references(doc):
+    """Thêm trang Tài liệu tham khảo chuẩn học thuật"""
+    doc.add_page_break()
+    format_heading(doc, "TÀI LIỆU THAM KHẢO", 1)
+    refs = [
+        "[1] Marcos López de Prado, Advances in Financial Machine Learning, John Wiley & Sons, 2018.",
+        "[2] Kyunghyun Cho et al., Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation (GRU), EMNLP, 2014.",
+        "[3] Ashish Vaswani et al., Attention Is All You Need, Advances in Neural Information Processing Systems (NeurIPS), 2017.",
+        "[4] Dogu Araci, FinBERT: Financial Sentiment Analysis with Pre-trained Language Models, arXiv:1908.10063, 2019.",
+        "[5] C. J. Hutto and E. Gilbert, VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text, ICWSM, 2014.",
+        "[6] J. Welles Wilder Jr., New Concepts in Technical Trading Systems (RSI & ATR), Trend Research, 1978.",
+        "[7] MetaQuotes Software Corp., MQL5 Reference & MetaTrader 5 Python Integration Documentation, https://www.mql5.com/en/docs.",
+        "[8] Sebastián Ramírez, FastAPI Modern Python Web Framework Documentation, https://fastapi.tiangolo.com/.",
+    ]
+    for ref in refs:
+        p = doc.add_paragraph()
+        p.paragraph_format.line_spacing = 1.3
+        p.paragraph_format.space_after = Pt(4)
+        p.paragraph_format.left_indent = Inches(0.3)
+        p.paragraph_format.first_line_indent = Inches(-0.3)
+        r = p.add_run(ref)
+        r.font.name = "Times New Roman"
+        r.font.size = Pt(12.5)
 
 
 def build_chapter_1():
@@ -826,10 +1034,10 @@ def build_chapter_1():
     add_cover_box(doc, "CHƯƠNG 1. TỔNG QUAN VỀ BÀI TOÁN")
     add_abbreviations_table(doc)
 
-    md_p = r"c:\KLTNN\bao_cao\CHUONG_1_TONG_QUAN.md"
+    md_p = os.path.join(BASE_BAO_CAO, "CHUONG_1_TONG_QUAN.md")
     parse_and_write_markdown(doc, md_p, chapter_num=1)
 
-    out_p = r"c:\KLTNN\bao_cao\BaoCao_Chuong_1_NguyenManhCuong_B22DCCN099.docx"
+    out_p = os.path.join(BASE_BAO_CAO, "BaoCao_Chuong_1_NguyenManhCuong_B22DCCN099.docx")
     safe_save(doc, out_p)
 
 
@@ -840,29 +1048,62 @@ def build_chapter_2():
     add_cover_box(doc, "CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ ÁP DỤNG")
     add_abbreviations_table(doc)
 
-    md_p = r"c:\KLTNN\bao_cao\CHUONG_2_CO_SO_LY_THUYET.md"
+    md_p = os.path.join(BASE_BAO_CAO, "CHUONG_2_CO_SO_LY_THUYET.md")
     parse_and_write_markdown(doc, md_p, chapter_num=2)
 
-    out_p = r"c:\KLTNN\bao_cao\BaoCao_Chuong_2_NguyenManhCuong_B22DCCN099.docx"
+    out_p = os.path.join(BASE_BAO_CAO, "BaoCao_Chuong_2_NguyenManhCuong_B22DCCN099.docx")
     safe_save(doc, out_p)
 
 
-def build_combined_1_and_2():
-    """Tạo file gộp cả Chương 1 và Chương 2"""
+def build_chapter_3():
+    """Tạo file Word độc lập cho Chương 3"""
     doc = docx.Document()
     apply_ptit_page_setup(doc)
-    add_cover_box(doc, "BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TỐT NGHIỆP: CHƯƠNG 1 VÀ CHƯƠNG 2")
+    add_cover_box(doc, "CHƯƠNG 3. PHÂN TÍCH, THIẾT KẾ, CÀI ĐẶT VÀ ĐÁNH GIÁ HỆ THỐNG VQUANT")
+
+    md_p = os.path.join(BASE_BAO_CAO, "CHUONG_3_THIET_KE_HE_THONG.md")
+    parse_and_write_markdown(doc, md_p, chapter_num=3)
+
+    out_p = os.path.join(BASE_BAO_CAO, "BaoCao_Chuong_3_NguyenManhCuong_B22DCCN099.docx")
+    safe_save(doc, out_p)
+
+
+def build_full_thesis(output_path=None):
+    """Tạo file Quyển Báo cáo Toàn văn (Bìa + Phần đầu + Chương 1 + Chương 2 + Chương 3 + TLTK)"""
+    doc = docx.Document()
+    apply_ptit_page_setup(doc, footer_label="Nguyễn Mạnh Cường (B22DCCN099) — Khóa luận tốt nghiệp Đại học")
+    add_cover_box(doc, "KHÓA LUẬN TỐT NGHIỆP ĐẠI HỌC", report_heading="BÁO CÁO ĐỒ ÁN TỐT NGHIỆP")
+    add_front_matter(doc)
     add_abbreviations_table(doc)
 
-    parse_and_write_markdown(doc, r"c:\KLTNN\bao_cao\CHUONG_1_TONG_QUAN.md", chapter_num=1)
+    parse_and_write_markdown(doc, os.path.join(BASE_BAO_CAO, "CHUONG_1_TONG_QUAN.md"), chapter_num=1)
     doc.add_page_break()
-    parse_and_write_markdown(doc, r"c:\KLTNN\bao_cao\CHUONG_2_CO_SO_LY_THUYET.md", chapter_num=2)
+    parse_and_write_markdown(doc, os.path.join(BASE_BAO_CAO, "CHUONG_2_CO_SO_LY_THUYET.md"), chapter_num=2)
+    doc.add_page_break()
+    parse_and_write_markdown(doc, os.path.join(BASE_BAO_CAO, "CHUONG_3_THIET_KE_HE_THONG.md"), chapter_num=3)
+    add_references(doc)
 
-    out_p = r"c:\KLTNN\bao_cao\BaoCao_Chuong_1_va_2_NguyenManhCuong_B22DCCN099.docx"
-    safe_save(doc, out_p)
+    if 'Table Caption' not in doc.styles:
+        doc.styles.add_style('Table Caption', 1)
+    for p in doc.paragraphs:
+        if re.match(r'^Bảng\s+\d+\.\d+\s*:', p.text):
+            p.style = doc.styles['Table Caption']
+            p.paragraph_format.keep_with_next = True
+    for name in ['Title', 'Heading 1', 'Heading 2', 'Heading 3', 'Heading 4', 'Heading 5', 'Figure Caption', 'Table Caption']:
+        doc.styles[name].font.name = 'Times New Roman'
+    doc.styles['Normal'].font.name = 'Times New Roman'
+    doc.styles['Normal'].font.size = Pt(13)
+    update = OxmlElement('w:updateFields')
+    update.set(qn('w:val'), 'true')
+    doc.settings.element.append(update)
+    finalize_report_layout(doc)
+
+    out_p = os.path.join(BASE_BAO_CAO, "BaoCao_ToanVan_NguyenManhCuong_B22DCCN099.docx")
+    safe_save(doc, output_path or out_p)
 
 
 if __name__ == "__main__":
     build_chapter_1()
     build_chapter_2()
-    build_combined_1_and_2()
+    build_chapter_3()
+    build_full_thesis()

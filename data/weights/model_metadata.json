@@ -1,0 +1,58 @@
+{
+  "feature_spec_version": "vquant_stationary_24_v1",
+  "artifact_sha256": {
+    "scaler": "0f5a1b16edf97bd36204c4ee601966a53e61263986e7014b92c89efd0fd8e6c7",
+    "model": "e0fea69bf3400c6a0bb1786faff5418b7d19878d54b85468eb690925bca146be"
+  },
+  "split_boundaries": {
+    "train_end": "2026-02-22 20:00:00",
+    "validation_end": "2026-07-07 12:00:00",
+    "test_start": "2026-07-20 08:00:00",
+    "oos_available_from": "2026-07-20 12:00:00",
+    "data_start": "2024-05-30 00:00:00",
+    "data_end": "2026-12-03 16:00:00"
+  },
+  "backend": "Sklearn_Temporal_Ensemble",
+  "feature_columns": [
+    "log_ret_1",
+    "log_ret_3",
+    "log_ret_6",
+    "log_ret_12",
+    "body_atr",
+    "upper_wick_atr",
+    "lower_wick_atr",
+    "hl_range_pct",
+    "rsi_norm",
+    "stoch_k_norm",
+    "stoch_d_norm",
+    "roc_10",
+    "ema_spread_pct",
+    "close_ema20_atr",
+    "close_ema50_atr",
+    "macd_norm",
+    "macd_signal_norm",
+    "macd_diff_norm",
+    "bb_width",
+    "bb_pct",
+    "atr_norm",
+    "vol_ratio",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "n_features": 24,
+  "time_steps": 50,
+  "horizon": 4,
+  "tp_atr_mult": 1.25,
+  "sl_atr_mult": 1.25,
+  "train_samples": 2628,
+  "val_samples": 516,
+  "test_samples": 517,
+  "oos_metrics": {
+    "accuracy_pct": 35.4,
+    "macro_precision_pct": 35.31,
+    "macro_recall_pct": 36.23,
+    "macro_f1_pct": 33.81,
+    "classification_report": "              precision    recall  f1-score   support\n\n    HOLD (0)       0.37      0.50      0.43       175\n     BUY (1)       0.34      0.44      0.38       154\n    SELL (2)       0.35      0.15      0.21       188\n\n    accuracy                           0.35       517\n   macro avg       0.35      0.36      0.34       517\nweighted avg       0.35      0.35      0.33       517\n"
+  },
+  "trained_at": "2026-12-05 08:41:37"
+}

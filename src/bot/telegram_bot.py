@@ -21,9 +21,9 @@ from src.config import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, COMMON_FILES_PATH
 # ========== CAU HINH ==========
 BOT_TOKEN = TELEGRAM_BOT_TOKEN
 try:
-    OWNER_ID = int(TELEGRAM_CHAT_ID)
+    OWNER_ID = int(TELEGRAM_CHAT_ID) if TELEGRAM_CHAT_ID else 0
 except (ValueError, TypeError):
-    OWNER_ID = 5831996854      # Fallback Owner ID
+    OWNER_ID = 0
 
 CMD_FILE = os.path.join(COMMON_FILES_PATH, "VQUANT.txt")
 RESPONSE_FILE = os.path.join(COMMON_FILES_PATH, "VQUANT_RESPONSE.txt")
